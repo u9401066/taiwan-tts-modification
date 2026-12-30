@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Blueprint (docs/BLUEPRINT.md): current-state audit D1-D16, target
+  architecture schemas, P1/P2/P3 fix plan with acceptance criteria.
+  P1 landed: lexicon dual-track fields (heteronym/retroflex),
+  analyze salience_context with long-text retroflex relaxation,
+  selftest expanded to 12 checks.
+
 - Convergence analysis (57 conclusions, 12 conflicts) and P0 fixes:
   lexicon/verdict consistency selftest, audit three-tier use and
   stop condition, salience model in data contract, prosody split.

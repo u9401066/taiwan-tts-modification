@@ -31,6 +31,16 @@ def risk(entry, text, start):
         score += 0.10; reasons.append("近句尾，易落重音位置")
     return min(round(score, 2), 1.0), reasons
 
+LONG_TEXT_MIN = 200  # 長文本門檻（字元），待 CONVERGENCE 實驗四校準
+
+def salience_context(text):
+    """感知顯著性上下文（P0-3）：長度級距決定捲舌軌是否放寬；異讀軌不放寬。"""
+    n = len(text)
+    return {"char_count": n,
+            "length_class": "long" if n >= LONG_TEXT_MIN else "short",
+            "retroflex_relaxed": n >= LONG_TEXT_MIN,
+            "heteronym_relaxed": False}
+
 def analyze(text):
     hits, occupied = [], [False] * len(text)
     # 最長匹配優先：長詞先佔位，避免「心裡很踏實」與「踏實」重複命中
@@ -40,19 +50,30 @@ def analyze(text):
             if not any(occupied[j:j+len(w)]):
                 for k in range(j, j+len(w)): occupied[k] = True
                 s, reasons = risk(entry, text, j)
+                relaxed = False
+                cc = entry.get("context_condition")
+                if (isinstance(cc, dict) and cc.get("type") == "salience"
+                        and entry.get("track") == "retroflex"
+                        and len(text) >= cc.get("long_text_min_chars", LONG_TEXT_MIN)):
+                    # trigger_contextual：長文本感知顯著性低，保留不改（充實裁決）
+                    s = min(s, 0.3); relaxed = True
+                    reasons.append("長文本顯著性低，捲舌軌放寬保留（trigger_contextual）")
                 hits.append({"word": w, "span": [j, j+len(w)],
                              "strategy": entry["strategy"],
                              "replacement": entry.get("replacement"),
                              "auto_apply": entry.get("auto_apply", False),
                              "status": entry["status"],
                              "risk": s, "reasons": reasons,
-                             "needs_llm": not entry.get("auto_apply", False)
+                             "track": entry.get("track", "retroflex"),
+                             "label": entry.get("label"),
+                             "salience_relaxed": relaxed,
+                             "needs_llm": not relaxed and not entry.get("auto_apply", False)
                                           and entry["strategy"] != "keep"})
             i = j + len(w)
     hits.sort(key=lambda h: h["span"][0])
     rejected = [p for p in LEX["rejected_patterns"] + LEX["rejected_wording"] if p in text]
     retro = [c for c in text if c in RETRO]
-    return {"text": text, "hits": hits, "rejected_patterns": rejected,
+    return {"text": text, "salience_context": salience_context(text), "hits": hits, "rejected_patterns": rejected,
             "retroflex_chars": retro,
             "density_per_100": round(len(retro) / max(len(text), 1) * 100, 1),
             "max_risk": max([h["risk"] for h in hits], default=0.0),

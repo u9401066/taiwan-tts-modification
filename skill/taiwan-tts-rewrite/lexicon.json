@@ -12,7 +12,15 @@
    "rule": "R01",
    "status": "verified",
    "strategy": "avoid",
-   "word": "早上"
+   "word": "早上",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -25,7 +33,15 @@
    "rule": "R02",
    "status": "verified",
    "strategy": "avoid",
-   "word": "晚上"
+   "word": "晚上",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -38,7 +54,15 @@
    "rule": "R07",
    "status": "verified",
    "strategy": "avoid",
-   "word": "可是"
+   "word": "可是",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -51,7 +75,15 @@
    "rule": "R21",
    "status": "verified",
    "strategy": "avoid",
-   "word": "一路忙下去"
+   "word": "一路忙下去",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -62,7 +94,15 @@
    "rule": "R17",
    "status": "verified",
    "strategy": "avoid",
-   "word": "忙東忙西"
+   "word": "忙東忙西",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -75,7 +115,15 @@
    "rule": "R22",
    "status": "verified",
    "strategy": "avoid",
-   "word": "心裡很踏實"
+   "word": "心裡很踏實",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": true,
@@ -86,7 +134,15 @@
    "rule": "R20",
    "status": "verified",
    "strategy": "avoid",
-   "word": "心裡很穩"
+   "word": "心裡很穩",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -101,7 +157,21 @@
    "strategy": "avoid",
    "word": "充實",
    "label": "trigger_contextual",
-   "context_condition": "短句/嚴格聆聽/拉長音時觸發明顯；長文本中感知顯著性低。短台詞改用詞避開，長文本可保留"
+   "context_condition": {
+    "type": "salience",
+    "short_text": "avoid",
+    "long_text": "keep",
+    "long_text_min_chars": 200,
+    "note": "短台詞避開、長文本可保留（2026-12-30 裁決）；門檻待實驗四校準"
+   },
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -115,7 +185,15 @@
    "status": "verified",
    "strategy": "keep",
    "word": "認真",
-   "label": "acceptable_slight"
+   "label": "acceptable_slight",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -129,7 +207,15 @@
    "status": "verified",
    "strategy": "keep",
    "word": "事情",
-   "label": "acceptable_slight"
+   "label": "acceptable_slight",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -142,7 +228,15 @@
    "rule": "R22",
    "status": "verified",
    "strategy": "avoid",
-   "word": "踏實"
+   "word": "踏實",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -155,7 +249,15 @@
    "rule": "R08",
    "status": "pending",
    "strategy": "avoid",
-   "word": "雖然"
+   "word": "雖然",
+   "track": "retroflex",
+   "reading_source": "dictionary",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -165,7 +267,16 @@
    "replacement": "言舊",
    "status": "pending",
    "strategy": "reading_substitute",
-   "word": "研究"
+   "word": "研究",
+   "track": "heteronym",
+   "zhuyin_target": "ㄧㄢˊ ㄐㄧㄡˋ",
+   "reading_source": "dictionary",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -175,7 +286,16 @@
    "replacement": "勒色",
    "status": "pending",
    "strategy": "reading_substitute",
-   "word": "垃圾"
+   "word": "垃圾",
+   "track": "heteronym",
+   "zhuyin_target": "ㄌㄜˋ ㄙㄜˋ",
+   "reading_source": "dictionary",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -185,7 +305,16 @@
    "replacement": "星奇",
    "status": "pending",
    "strategy": "reading_substitute",
-   "word": "星期"
+   "word": "星期",
+   "track": "heteronym",
+   "zhuyin_target": "ㄒㄧㄥ ㄑㄧˊ",
+   "reading_source": "dictionary",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -198,7 +327,15 @@
    "rule": "R18",
    "status": "verified",
    "strategy": "keep",
-   "word": "知道"
+   "word": "知道",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -211,7 +348,15 @@
    "rule": "R18",
    "status": "verified",
    "strategy": "keep",
-   "word": "這樣"
+   "word": "這樣",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -224,7 +369,15 @@
    "rule": "R18",
    "status": "verified",
    "strategy": "keep",
-   "word": "日記"
+   "word": "日記",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "auto_apply": false,
@@ -237,7 +390,15 @@
    "rule": "R21",
    "status": "verified",
    "strategy": "watch",
-   "word": "下去"
+   "word": "下去",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "開始",
@@ -249,7 +410,15 @@
    "initial": "shi",
    "final_class": "ai",
    "register": "daily",
-   "evidence": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）；pilot 句中 CoG 中位數 4268Hz"
+   "evidence": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）；pilot 句中 CoG 中位數 4268Hz",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "學生",
@@ -261,7 +430,15 @@
    "initial": "sh",
    "final_class": "ue",
    "register": "daily",
-   "evidence": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）；pilot 句中 CoG 中位數 4424Hz"
+   "evidence": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）；pilot 句中 CoG 中位數 4424Hz",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "老師",
@@ -273,7 +450,15 @@
    "initial": "sh",
    "final_class": "apical",
    "register": "daily",
-   "evidence": "師有非常明顯捲舌音（2026-12-30 全量探針試聽裁決）；delta -1007。改法待 LLM 依語境（教練/先生/姓名+稱謂），不可平替"
+   "evidence": "師有非常明顯捲舌音（2026-12-30 全量探針試聽裁決）；delta -1007。改法待 LLM 依語境（教練/先生/姓名+稱謂），不可平替",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "中國",
@@ -285,7 +470,15 @@
    "initial": "zh",
    "final_class": "ong",
    "register": "daily",
-   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -775"
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -775",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "處理",
@@ -297,7 +490,15 @@
    "initial": "ch",
    "final_class": "u",
    "register": "daily",
-   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -687"
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -687",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "時間",
@@ -309,7 +510,15 @@
    "initial": "sh",
    "final_class": "apical",
    "register": "daily",
-   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -1440；間為短音無捲舌，delta 最負屬載體/控制效應非目標詞；句尾西長音不足、明天明帶一點中國口音（韻律層）"
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -1440；間為短音無捲舌，delta 最負屬載體/控制效應非目標詞；句尾西長音不足、明天明帶一點中國口音（韻律層）",
+   "track": "retroflex",
+   "reading_source": "listening",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   },
   {
    "word": "明天",
@@ -321,7 +530,15 @@
    "initial": "m",
    "final_class": "ian",
    "register": "daily",
-   "evidence": "明稍微帶一點中國口音（2026-12-30 試聽觀察，非捲舌聲母，屬韻律/元音層），待專門探針"
+   "evidence": "明稍微帶一點中國口音（2026-12-30 試聽觀察，非捲舌聲母，屬韻律/元音層），待專門探針",
+   "track": "retroflex",
+   "reading_source": "dictionary",
+   "source": {
+    "engine": "meta_tts",
+    "voice": null,
+    "version": null,
+    "date": "2026-12-30"
+   }
   }
  ],
  "rejected_patterns": [
@@ -344,5 +561,5 @@
   "滿滿的",
   "忙起來了"
  ],
- "version": "0.1.0"
+ "version": "0.2.0"
 }

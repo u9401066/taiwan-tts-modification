@@ -45,6 +45,24 @@ for v in _cases.get("probe_verdicts", []):
         _bad.append(v["word"])
 check("詞庫與試聽裁決一致", not _bad)
 
+# P1 顯著性分流：充實短台詞標記、長文本放寬；異讀軌不放寬
+_short = analyze("今天過得很充實。")
+_long = analyze("今天過得很充實。" + "我們慢慢走過小鎮的街道，看著遠方的山和雲，心裡很平靜。" * 12)
+check("顯著性上下文輸出", _short["salience_context"]["length_class"] == "short"
+      and _long["salience_context"]["length_class"] == "long")
+check("trigger_contextual 長文本放寬",
+      any(h["word"] == "充實" and h["risk"] >= 0.5 for h in _short["hits"])
+      and all(h["risk"] < 0.5 for h in _long["hits"] if h["word"] == "充實")
+      and _long["verdict"] != "needs_rewrite")
+_het = analyze("我研究了很久。" + "我們慢慢走過小鎮的街道，看著遠方的山和雲。" * 15)
+check("異讀軌長文本不放寬",
+      any(h["word"] == "研究" and h["track"] == "heteronym"
+          and not h["salience_relaxed"] for h in _het["hits"]))
+check("詞庫雙軌欄位完整",
+      all("track" in e and "source" in e for e in _lex.values())
+      and all(e.get("zhuyin_target") for e in _lex.values()
+              if e["track"] == "heteronym"))
+
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)
 sys.exit(0 if all(ok for _, ok in checks) else 1)
