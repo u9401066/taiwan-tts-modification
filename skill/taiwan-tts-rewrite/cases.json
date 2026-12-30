@@ -158,6 +158,57 @@
    "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
    "label": "acceptable_slight",
    "date": "2026-12-30"
+  },
+  {
+   "word": "明天",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "明的明稍微帶一點中國口音（非捲舌聲母，屬韻律／元音層），待專門探針（2026-12-30 全量探針試聽觀察）",
+   "label": "watch_prosody",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "東西",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "句尾東西的西長音不夠、像短音（輕聲弱化／邊界效應，韻律層與捲舌分開評）（2026-12-30 全量探針試聽觀察）",
+   "label": "watch_prosody",
+   "date": "2026-12-30"
+  }
+ ],
+ "generalization_cases": [
+  {
+   "case": "O版效益逐引擎縮減至反向",
+   "finding": "基準聲線整段CoG差+855Hz（排序成立）、同合成器第二聲線+122Hz、台灣訓練引擎-964Hz（反向）；改寫與audit門檻不跨引擎套用",
+   "implication": "verified不跨引擎繼承；新引擎先跑矩陣建profile",
+   "date": "2026-12-30",
+   "source": "docs/GENERALIZATION.md（三引擎180次合成）"
+  },
+  {
+   "case": "異讀替換在台灣訓練引擎為no-op",
+   "finding": "研究／垃圾／星期原字與同音替換音檔byte-identical，引擎已正規化台灣讀音",
+   "implication": "異讀軌啟用與否依profile的native_taiwan_reading；替換正確性仍須試聽／ASR驗證",
+   "date": "2026-12-30",
+   "source": "docs/GENERALIZATION.md"
+  },
+  {
+   "case": "逐次不穩定為隨機合成器專屬",
+   "finding": "隨機引擎CoG範圍中位數330/252Hz，deterministic引擎為0",
+   "implication": "多次取中位數只對隨機引擎需要；探針重複次數依deterministic分流",
+   "date": "2026-12-30",
+   "source": "docs/GENERALIZATION.md"
+  },
+  {
+   "case": "句尾韻律逐引擎不同",
+   "finding": "句尾每字時長基準兩聲線+33%/+42%、台灣訓練引擎+3%",
+   "implication": "輕聲／邊界指標per-engine以真人對照校準，不共用門檻",
+   "date": "2026-12-30",
+   "source": "docs/GENERALIZATION.md"
+  },
+  {
+   "case": "控制句污染跨引擎重現",
+   "finding": "第二聲線知道delta+1509Hz來自控制詞異常低；踏實／老師方向正確但幅度約基準1/9，台灣訓練引擎不觸發",
+   "implication": "探針v2多控制詞＋control正常帶旗標；觸發清單不外推",
+   "date": "2026-12-30",
+   "source": "docs/GENERALIZATION.md"
   }
  ]
 }

@@ -1,4 +1,10 @@
 {
+ "_meta": {
+  "authority": "lexicon.json（唯一程式權威，BLUEPRINT §2.1/P2-7）",
+  "note": "本檔條目保留不刪（避免破壞舊引用與歷史證據），但不再是決策依據：事情/可是等條目敘述已與 lexicon 裁決漂移（事情現為 keep/acceptable_slight），程式與 agent 一律讀 lexicon.json；dict.json 待遷移檢查後退役。",
+  "status": "superseded",
+  "superseded_date": "2026-12-30"
+ },
  "事情": {
   "note": "四情試聽被拒，不平舌化；改用詞避開（依語境，如忙個不停），見 rules R06/R21",
   "reading": "shi4 qing2",
@@ -6,10 +12,10 @@
   "status": "rejected"
  },
  "可是": {
-  "replace": "可是",
+  "note": "可四試聽被拒（台灣國語感），不平舌化；改用不過避開，見 rules R07",
   "reading": "ke3 shi4",
-  "status": "rejected",
-  "note": "可四試聽被拒（台灣國語感），不平舌化；改用不過避開，見 rules R07"
+  "replace": "可是",
+  "status": "rejected"
  },
  "垃圾": {
   "reading": "le4 se4",
@@ -27,9 +33,9 @@
   "status": "pending"
  },
  "這是": {
-  "replace": "這是",
+  "note": "這四與可四同型，先不用，改刪這是或保留原字",
   "reading": "zhe4 shi4",
-  "status": "pending",
-  "note": "這四與可四同型，先不用，改刪這是或保留原字"
+  "replace": "這是",
+  "status": "pending"
  }
 }

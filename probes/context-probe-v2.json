@@ -1,0 +1,2297 @@
+{
+ "version": "2.0.0",
+ "purpose": "語境探針 v2：修正 v1 全量控制句污染（早上/晚上/可是假陰性、城市/開始/支持控制詞污染），驗證多控制詞＋正常帶旗標後 delta 是否可用；delta 只排試聽順序、永不自動標籤",
+ "based_on": "probes/context-probe-v1.json v1.1 詞表（24 詞沿用，不增刪）；設計依據 docs/CONVERGENCE.md C2/C8、L11、L14 與 docs/PROBE-DESIGN.md 修正節",
+ "schema": {
+  "items[]": "每詞一項：word/initial/final_class/register/label（沿用 v1）＋lexicon 現況＋genre_factor＋medial＋controls[3]",
+  "medial": "{text, genre, target_span_chars, syllables_after_target, boundary_rule, opposition_rule, repeats}",
+  "controls[]": "{control_word, text, genre, selection_basis, repeats, control_normal_band{status,cog_median_hz,band_hz,in_normal_band,flag,action_if_out_of_band}}",
+  "repeats": "依引擎 deterministic 分流：deterministic 各句 1 次（泛化測試實證逐次變異為 0）；隨機引擎 medial 5 次、control 各 3 次，取中位數",
+  "control_normal_band": "band_hz 由首跑全部控制句 CoG 中位數分布校準後回填（校準方法與門檻須經裁決，不預設數字）；校準前 flag=unmeasured、in_normal_band=null，delta 只排序不判定"
+ },
+ "design": {
+  "boundary_avoidance": "目標詞避開句尾邊界兩音節（邊界拉長涵蓋末兩音節，L14）；本語料 syllables_after_target>=3",
+  "no_opposition": "同段不放平翹對立詞（促發放大對比，L11）；控制詞盡量無捲舌聲母",
+  "control_selection_principle": "自然共現挑選：同句法位置、日常真實搭配（口語詞頻共現概念，COCT 授權未明僅作概念依據、不複製其資料）、長度匹配、語意可通；每詞 3 個控制詞取中位數，降低單一控制詞摩擦特性污染（v1 地方/動工類異常低控制詞的教訓）",
+  "genre_factor": "文體列因子：v2 基線 daily_spoken；announcement 對照屬 CONVERGENCE 實驗五，另批合成",
+  "labels": "人工裁決為唯一標籤來源；量測先行、裁決校準；試聽採 XAB（docs/LISTENING.md）",
+  "metrics": [
+   "whole_cog_hz_median",
+   "cog_range",
+   "control_cog_hz_median_x3",
+   "delta_cog_hz",
+   "duration_s",
+   "carrier_retroflex_density"
+  ],
+  "synthesis_counts": {
+   "sentences_per_word": 4,
+   "total_sentences": 96,
+   "if_deterministic_total": 96,
+   "if_stochastic_total": 336
+  }
+ },
+ "items": [
+  {
+   "word": "中國",
+   "initial": "zh",
+   "final_class": "ong",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "明年他要到中國一趟，家人都很期待。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     5,
+     7
+    ],
+    "syllables_after_target": 8,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "台灣",
+     "text": "明年他要到台灣一趟，家人都很期待。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "日本",
+     "text": "明年他要到日本一趟，家人都很期待。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "韓國",
+     "text": "明年他要到韓國一趟，家人都很期待。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "處理",
+   "initial": "ch",
+   "final_class": "u",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "文件交給我處理，你先回去忙別的。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     5,
+     7
+    ],
+    "syllables_after_target": 7,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "辦理",
+     "text": "文件交給我辦理，你先回去忙別的。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "歸檔",
+     "text": "文件交給我歸檔，你先回去忙別的。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "看完",
+     "text": "文件交給我看完，你先回去忙別的。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "這樣",
+   "initial": "zh",
+   "final_class": "ang",
+   "register": "daily",
+   "label": "acceptable",
+   "lexicon": {
+    "strategy": "keep",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "你這樣寫就對了，慢慢來沒關係。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     1,
+     3
+    ],
+    "syllables_after_target": 10,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "那樣",
+     "text": "你那樣寫就對了，慢慢來沒關係。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "慢慢",
+     "text": "你慢慢寫就對了，慢慢來沒關係。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "用心",
+     "text": "你用心寫就對了，慢慢來沒關係。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "日記",
+   "initial": "r",
+   "final_class": "i",
+   "register": "daily",
+   "label": "acceptable",
+   "lexicon": {
+    "strategy": "keep",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我每天都寫日記，寫完才關燈睡覺。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     5,
+     7
+    ],
+    "syllables_after_target": 7,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "筆記",
+     "text": "我每天都寫筆記，寫完才關燈睡覺。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "卡片",
+     "text": "我每天都寫卡片，寫完才關燈睡覺。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "便條",
+     "text": "我每天都寫便條，寫完才關燈睡覺。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "知道",
+   "initial": "zh",
+   "final_class": "ao",
+   "register": "daily",
+   "label": "acceptable",
+   "lexicon": {
+    "strategy": "keep",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我知道你很累，明天談也可以。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     1,
+     3
+    ],
+    "syllables_after_target": 9,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "明白",
+     "text": "我明白你很累，明天談也可以。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "了解",
+     "text": "我了解你很累，明天談也可以。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "覺得",
+     "text": "我覺得你很累，明天談也可以。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "充實",
+   "initial": "ch/sh",
+   "final_class": "apical",
+   "register": "formal_compound",
+   "label": "trigger_contextual",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": "trigger_contextual",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "今天過得很充實，我學到很多東西。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     5,
+     7
+    ],
+    "syllables_after_target": 7,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "開心",
+     "text": "今天過得很開心，我學到很多東西。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "快樂",
+     "text": "今天過得很快樂，我學到很多東西。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "安心",
+     "text": "今天過得很安心，我學到很多東西。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "晚上",
+   "initial": "sh",
+   "final_class": "ang",
+   "register": "daily",
+   "label": "trigger_avoid",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我們晚上一起見面，地點我來訂。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     2,
+     4
+    ],
+    "syllables_after_target": 9,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "今晚",
+     "text": "我們今晚一起見面，地點我來訂。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "明天",
+     "text": "我們明天一起見面，地點我來訂。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "後天",
+     "text": "我們後天一起見面，地點我來訂。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "早上",
+   "initial": "sh",
+   "final_class": "ang",
+   "register": "daily",
+   "label": "trigger_avoid",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我早上起來跑步，跑完回家喝豆漿。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     1,
+     3
+    ],
+    "syllables_after_target": 11,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "今早",
+     "text": "我今早起來跑步，跑完回家喝豆漿。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "明天",
+     "text": "我明天起來跑步，跑完回家喝豆漿。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "平常",
+     "text": "我平常起來跑步，跑完回家喝豆漿。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "學生",
+   "initial": "sh",
+   "final_class": "eng",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "那個學生每天都很用功，家人都很疼他。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     2,
+     4
+    ],
+    "syllables_after_target": 12,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "朋友",
+     "text": "那個朋友每天都很用功，家人都很疼他。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "鄰居",
+     "text": "那個鄰居每天都很用功，家人都很疼他。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "妹妹",
+     "text": "那個妹妹每天都很用功，家人都很疼他。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "真的",
+   "initial": "zh",
+   "final_class": "en",
+   "register": "daily",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "這首歌真的很好聽，我每天都聽。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     3,
+     5
+    ],
+    "syllables_after_target": 8,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "的確",
+     "text": "這首歌的確很好聽，我每天都聽。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "非常",
+     "text": "這首歌非常好聽，我每天都聽。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "特別",
+     "text": "這首歌特別好聽，我每天都聽。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "城市",
+   "initial": "ch/sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "靠海的城市很涼快，傍晚風也很大。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     3,
+     5
+    ],
+    "syllables_after_target": 9,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "港口",
+     "text": "靠海的港口很涼快，傍晚風也很大。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "島嶼",
+     "text": "靠海的島嶼很涼快，傍晚風也很大。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "海灣",
+     "text": "靠海的海灣很涼快，傍晚風也很大。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "吃飯",
+   "initial": "ch",
+   "final_class": "i",
+   "register": "daily",
+   "label": "acceptable",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我們先吃飯，慢慢聊就好。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     3,
+     5
+    ],
+    "syllables_after_target": 5,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "用餐",
+     "text": "我們先用餐，慢慢聊就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "聚餐",
+     "text": "我們先聚餐，慢慢聊就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "喝湯",
+     "text": "我們先喝湯，慢慢聊就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "時間",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我下午有時間，陪你去買東西沒問題。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     4,
+     6
+    ],
+    "syllables_after_target": 9,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "空檔",
+     "text": "我下午有空檔，陪你去買東西沒問題。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "假期",
+     "text": "我下午有假期，陪你去買東西沒問題。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "有空",
+     "text": "我下午有空，陪你去買東西沒問題。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "事情",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "這件事情先放著，明天我們慢慢談。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     2,
+     4
+    ],
+    "syllables_after_target": 10,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "工作",
+     "text": "這份工作先放著，明天我們慢慢談。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "問題",
+     "text": "這個問題先放著，明天我們慢慢談。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "計畫",
+     "text": "這個計畫先放著，明天我們慢慢談。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "認識",
+   "initial": "r/sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "他是我認識的朋友，我們假日會一起去玩。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     3,
+     5
+    ],
+    "syllables_after_target": 12,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "了解",
+     "text": "他是我了解的朋友，我們假日會一起去玩。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "喜歡",
+     "text": "他是我喜歡的朋友，我們假日會一起去玩。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "敬佩",
+     "text": "他是我敬佩的朋友，我們假日會一起去玩。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "可是",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "trigger_avoid",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我想去，可是明天要開會沒辦法。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     4,
+     6
+    ],
+    "syllables_after_target": 8,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "不過",
+     "text": "我想去，不過明天要開會沒辦法。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "偏偏",
+     "text": "我想去，偏偏明天要開會沒辦法。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "可惜",
+     "text": "我想去，可惜明天要開會沒辦法。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "支持",
+   "initial": "zh/ch",
+   "final_class": "apical",
+   "register": "formal_compound",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我很支持你的想法，我們一起努力。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     2,
+     4
+    ],
+    "syllables_after_target": 10,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "肯定",
+     "text": "我很肯定你的想法，我們一起努力。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "佩服",
+     "text": "我很佩服你的想法，我們一起努力。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "理解",
+     "text": "我很理解你的想法，我們一起努力。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "市場",
+   "initial": "sh/ch",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": null,
+    "label": null,
+    "status": "not_in_lexicon"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "媽媽去市場買菜，回家慢慢煮就好。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     3,
+     5
+    ],
+    "syllables_after_target": 9,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "攤位",
+     "text": "媽媽去攤位買菜，回家慢慢煮就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "百貨",
+     "text": "媽媽去百貨買東西，回家慢慢煮就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "漁港",
+     "text": "媽媽去漁港買魚，回家慢慢煮就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "老師",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "trigger",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": "trigger",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "老師今天教我們畫畫，大家都很開心。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     0,
+     2
+    ],
+    "syllables_after_target": 13,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "教練",
+     "text": "教練今天教我們畫畫，大家都很開心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "哥哥",
+     "text": "哥哥今天教我們畫畫，大家都很開心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "媽媽",
+     "text": "媽媽今天教我們畫畫，大家都很開心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "下去",
+   "initial": "x/q",
+   "final_class": "u",
+   "register": "daily",
+   "label": "trigger_watch",
+   "lexicon": {
+    "strategy": "watch",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "他就一路忙下去，連午飯都沒吃。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     5,
+     7
+    ],
+    "syllables_after_target": 6,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "忙不停",
+     "text": "他就一路忙不停，連午飯都沒吃。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "忙到底",
+     "text": "他就一路忙到底，連午飯都沒吃。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "忙到晚",
+     "text": "他就一路忙到晚，連午飯都沒吃。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "踏實",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "formal_compound",
+   "label": "trigger_unstable",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": null,
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我覺得心裡很踏實，今晚可以好好休息。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     6,
+     8
+    ],
+    "syllables_after_target": 8,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "安穩",
+     "text": "我覺得心裡很安穩，今晚可以好好休息。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "平靜",
+     "text": "我覺得心裡很平靜，今晚可以好好休息。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "放心",
+     "text": "我覺得心裡很放心，今晚可以好好休息。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "開始",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "我們明天一早開始，用品都已經備好了。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     6,
+     8
+    ],
+    "syllables_after_target": 8,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "開工",
+     "text": "我們明天一早開工，用品都已經備好了。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "開會",
+     "text": "我們明天一早開會，用品都已經備好了。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "集合",
+     "text": "我們明天一早集合，用品都已經備好了。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "認真",
+   "initial": "r/zh",
+   "final_class": "en",
+   "register": "formal_compound",
+   "label": "acceptable_slight",
+   "lexicon": {
+    "strategy": "keep",
+    "label": "acceptable_slight",
+    "status": "verified"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "他上班很認真，家人都很放心。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     4,
+     6
+    ],
+    "syllables_after_target": 6,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "努力",
+     "text": "他上班很努力，家人都很放心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "細心",
+     "text": "他上班很細心，家人都很放心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "拚命",
+     "text": "他上班很拚命，家人都很放心。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  },
+  {
+   "word": "雖然",
+   "initial": "r",
+   "final_class": "an",
+   "register": "daily",
+   "label": "unknown",
+   "lexicon": {
+    "strategy": "avoid",
+    "label": null,
+    "status": "pending"
+   },
+   "genre_factor": {
+    "baseline": "daily_spoken",
+    "contrast": "announcement",
+    "contrast_status": "planned_experiment_5_not_in_v2_baseline",
+    "note": "文體為因子欄位；v2 基線統一日常口語，公告體對照另批合成，不混入本批 delta"
+   },
+   "medial": {
+    "text": "雖然有點累，我回家休息就好。",
+    "genre": "daily_spoken",
+    "target_span_chars": [
+     0,
+     2
+    ],
+    "syllables_after_target": 10,
+    "boundary_rule": "目標詞避開句尾邊界兩音節（syllables_after_target>=3，含緩衝）",
+    "opposition_rule": "同段不放平翹對立詞；載體其他摩擦音逐句記錄為共變量，不假裝零干擾",
+    "repeats": {
+     "if_deterministic": 1,
+     "if_stochastic": 5,
+     "statistic": "median"
+    }
+   },
+   "controls": [
+    {
+     "control_word": "就算",
+     "text": "就算有點累，我回家休息就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "哪怕",
+     "text": "哪怕有點累，我回家休息就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    },
+    {
+     "control_word": "儘管",
+     "text": "儘管有點累，我回家休息就好。",
+     "genre": "daily_spoken",
+     "selection_basis": "自然共現：同句法位置與日常搭配、與目標詞同為雙字詞（下去組為三字動詞短語）、盡量無捲舌聲母；少數因搭配自然度調整量詞或受詞（事情/市場組），調整處不含平翹對立詞",
+     "repeats": {
+      "if_deterministic": 1,
+      "if_stochastic": 3,
+      "statistic": "median"
+     },
+     "control_normal_band": {
+      "status": "pending_measurement",
+      "cog_median_hz": null,
+      "band_hz": null,
+      "in_normal_band": null,
+      "flag": "unmeasured",
+      "action_if_out_of_band": "delta 標不可信，該控制詞不用於判定，換控制詞重測；不自動標籤"
+     }
+    }
+   ],
+   "delta_definition": "medial CoG 中位數 - 3 個 control CoG 中位數的中位數；僅用 in_normal_band=true 的控制句，少於 2 個可用控制時 delta 標不可信"
+  }
+ ],
+ "summary": {
+  "words": 24,
+  "medial_sentences": 24,
+  "control_sentences": 72,
+  "total_sentences": 96
+ }
+}

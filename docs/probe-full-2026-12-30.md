@@ -83,11 +83,11 @@ delta = medial 中位數 − control 中位數（負 = 目標詞比中性控制�
 
 ## unknown 優先試聽候選（依 delta 最負前 5）
 
-1. **時間**（delta -1440 Hz，medial 中位數 4075 Hz，範圍 4000–4221）：「我明天有時間，可以陪你去買東西。」中位數音檔 `~/workspace/taiwan-tts-probe-full/audio/時間-medial-5.mp3`
-2. **認真**（delta -1373 Hz，medial 中位數 4273 Hz，範圍 2805–4415）：「他工作很認真，每次都提前做完。」中位數音檔 `~/workspace/taiwan-tts-probe-full/audio/認真-medial-1.mp3`
-3. **老師**（delta -1007 Hz，medial 中位數 4505 Hz，範圍 4300–4685）：「老師今天教我們畫畫，大家都很開心。」中位數音檔 `~/workspace/taiwan-tts-probe-full/audio/老師-medial-5.mp3`
-4. **中國**（delta -775 Hz，medial 中位數 4077 Hz，範圍 3952–4121）：「他下個月要去中國出差，先把票買好。」中位數音檔 `~/workspace/taiwan-tts-probe-full/audio/中國-medial-3.mp3`
-5. **處理**（delta -687 Hz，medial 中位數 3930 Hz，範圍 2781–4253）：「這份文件我先處理，你等我一下就好。」中位數音檔 `~/workspace/taiwan-tts-probe-full/audio/處理-medial-1.mp3`
+1. **時間**（delta -1440 Hz，medial 中位數 4075 Hz，範圍 4000–4221）：「我明天有時間，可以陪你去買東西。」中位數音檔 本機音檔 時間-medial-5.mp3（不進 repo）
+2. **認真**（delta -1373 Hz，medial 中位數 4273 Hz，範圍 2805–4415）：「他工作很認真，每次都提前做完。」中位數音檔 本機音檔 認真-medial-1.mp3（不進 repo）
+3. **老師**（delta -1007 Hz，medial 中位數 4505 Hz，範圍 4300–4685）：「老師今天教我們畫畫，大家都很開心。」中位數音檔 本機音檔 老師-medial-5.mp3（不進 repo）
+4. **中國**（delta -775 Hz，medial 中位數 4077 Hz，範圍 3952–4121）：「他下個月要去中國出差，先把票買好。」中位數音檔 本機音檔 中國-medial-3.mp3（不進 repo）
+5. **處理**（delta -687 Hz，medial 中位數 3930 Hz，範圍 2781–4253）：「這份文件我先處理，你等我一下就好。」中位數音檔 本機音檔 處理-medial-1.mp3（不進 repo）
 
 補充：城市絕對值低（3,939 Hz）但 delta +1,206 被控制句污染，無法判定，
 建議列入第二批試聽或換控制詞重測；認識 delta −243、絕對 4,143 Hz，

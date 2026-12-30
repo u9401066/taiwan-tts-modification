@@ -90,6 +90,20 @@ def synthesize(text: str, *, backend: str, voice: str, speed: float,
 後端候選：`meta_tts` / `openai_tts` / `bluemagpie` / `luroufan`。
 每次合成的 backend/voice/speed 必須記錄——它們是校準單位，缺一不可重現。
 
+adapter 實作狀態（2026-12-30）：尚未實作，loop 以注入函式運作；
+以下為設計定版，程式組依此施工。adapter 必須宣告能力表
+`input_capabilities`（由弱到強，見 GENERALIZATION.md）：純文字／
+文字＋語速音高參數／SSML 停頓標記／注音拼音音素標註／自然語言
+prompt／參考音訊。profile 必備欄位：`engine_id`、`voice_id`、
+`version`、`date`、`deterministic`、`native_taiwan_reading`、
+`cog_baseline`、`delta_scale`、`repeats_needed`、
+`prosody_baseline`、`verified_scope`、`input_capabilities`。
+IR（目標讀音序列，BLUEPRINT §2.7）依能力表降級：注音／SSML
+標註 ＞ 真詞避開 ＞ 同音替換（限異讀軌、密度上限）＞ prompt
+輔助 ＞ 保留；找不到等價手段明標無法轉化，不假裝等價。
+LoopTrace 記錄降級路徑與引擎版本。新引擎先跑泛化矩陣建
+profile，不得繼承其他引擎的 verified（實證見 GENERALIZATION）。
+
 ### 3.4 audit → AuditReport（逐音節）
 ```json
 {
@@ -133,10 +147,25 @@ CalibrationProfile 以 `backend/voice/speed` 為 key，存目標區間、
   └─ 太平（台灣國語端）→ 還原被平替/過度避開的詞 → 回到 synth
 ```
 
-停止條件與安全閥：
+停止條件與安全閥（三級用途，P0-2；實作狀態：文件定版，
+loop.py 停止條件改寫由程式組實作中，交付判定不讀絕對分數）：
+- audit 指標三級：離群擋（相對倍數離群才擋交付）、排序
+  （delta/CoG 只排試聽與修正順序）、裁決（只有人工試聽，
+  AuditReport 裁決欄位永遠 null）。量測須標 `measurement_type`
+  （同文本 delta／跨句絕對／逐音節），不可混用門檻。
+- 交付判定＝已知問題清零 AND 離群檢查通過 AND 顯著性未觸發；
+  雙軌分開：異讀軌清零才交付、不因長文本放寬，捲舌軌依顯著性
+  分流（trigger_contextual 長文本可保留）。
 - 上限 3 次重合成；仍不過就交人工，不無限迴圈、不默默交付超標品。
 - 新觸發字、新改法一律 `pending`；自主迴圈可以「提案」，不能「驗證自己」。
-- 同一詞逐次合成不穩定（踏實案例）→ 標 `unstable_trigger`，策略自動改避開。
+- **已知觸發、無自動改法類**（例：老師，trigger/verified 但
+  replacement 為空）：與未知觸發區分——已知它會捲、但沒有經
+  試聽驗證的固定改法。迴圈行為：不自動套用、不平替、不默默
+  交付；標 needs_llm 依語境提案改法（提案 pending），或停下來
+  交人工裁決。短台詞嚴格處理，長文本亦不自動放寬（非
+  trigger_contextual）。
+- 逐次合成不穩定是普遍現象、非觸發指標（LITERATURE 假設 4
+  已否證）；隨機引擎多次合成取中位數，deterministic 引擎不需重複。
 - 語意約束優先於腔調：改寫改變意思或不是台灣慣用講法，一律退回。
 
 ## 5. 自主程度分級（交付標準）
@@ -154,18 +183,34 @@ A3 是本套件的定義性目標；A4 需要探針語料累積到能做風險�
 ## 6. 分析方法：探針語料設計
 
 孤立探針已證明無效（見 probe-2026-12-30.md）。語境探針採因子設計，
-每個因子都有文獻或實測依據：
+每個因子都有文獻或實測依據。v1 全量（232 次）已完成，v2 語料
+見 probes/context-probe-v2.json，設計修正依據 CONVERGENCE
+C2/C8、L11、L14 與 PROBE-DESIGN 修正節：
 
 - **聲母**：zh / ch / sh / r，對照 z / c / s 與 x / q（過度矯正檢查）
 - **韻母環境**：舌尖韻 [ɨ]、[a]、[o]、[u]、其他（文獻：制約合流）
-- **位置與重音**：詞首／詞中／詞尾、句尾重音 vs 句中非重音
-- **語域**：正式複合詞（踏實、充實）vs 日常口語詞（知道、吃飯）
-- **後端變項**：backend × voice × speed，每組合一份校準檔案
+- **位置與邊界避開**：目標詞在句中，且避開句尾邊界兩音節
+  （邊界拉長涵蓋末兩音節，污染量測；L14）；句尾位置效應另以
+  專門實驗量（CONVERGENCE 實驗六），不混入主探針。
+- **同段無平翹對立**：同一段不放平翹對立詞（促發會放大對比，L11）。
+- **語域／文體因子**：正式複合詞 vs 日常口語詞；文體（日常口語
+  vs 公告體）列因子欄位，公告體對照屬實驗五，不混入 v2 基線。
+- **配對控制**：每詞 3 個控制詞（自然共現挑選：同句法位置、
+  日常搭配、盡量無捲舌／平舌聲母），delta＝目標中位數－3 個
+  控制中位數的中位數；每控制句帶 control 正常帶旗標欄位，
+  控制 CoG 落在正常帶外時 delta 標不可信、換控制詞重測
+  （v1 假陰性／假陽性主因是控制句污染，C8）。
+- **重複次數依 deterministic**：隨機引擎 medial 5 次、control
+  各 3 次取中位數；deterministic 引擎各 1 次（泛化測試實證
+  其逐次變異為 0）。
+- **後端變項**：backend × voice × speed，每組合一份校準檔案；
+  delta 與門檻不跨引擎共用。
 
-載體句固定、只換目標詞；每詞至少合成 3 次量測逐次不穩定性。
 指標組合（CoG＋摩擦時長＋重音）以人工裁決為標籤校準，
 報告 precision / recall（抓觸發字）與排序相關（分數 vs 聽感），
-不只報平均數。探針結果寫回知識層，成為新詞風險預測的訓練資料。
+不只報平均數。delta 只排試聽順序、永不自動標籤；試聽採 XAB
+成對比較＋固定錨點＋標露餡字（LISTENING.md）。探針結果寫回
+知識層，成為新詞風險預測的訓練資料。
 
 ## 7. Muse agent 使用方式（套件形態）
 
@@ -181,8 +226,10 @@ taiwan-tts-modification/
 agent 工作流（寫進 SKILL.md，agent 不靠記憶）：
 1. 合成中文台詞前必跑 checker；有已知問題先改寫。
 2. 合成後跑 audit；超標依迴圈規則自動修正，上限 3 次。
-3. 遇到新觸發或無已知改法：產出候選與試聽檔，問人類一句裁決，
-   當回合把裁決寫回 rules/cases/checker。
+3. 遇到新觸發或無已知改法（含已知觸發無自動改法類，如老師）：
+   產出候選與試聽檔，問人類一句裁決，當回合把裁決寫回三處：
+   lexicon.json（唯一程式權威）／cases.json／文件；check.py
+   改讀 lexicon，不再另維護清單。rules.json 為證據敘事層。
 4. 交付時附 LoopTrace 摘要：改了什麼、依據哪條規則、audit 分數。
 5. 不可逆動作（發布、merge、刪規則）一律先問人類。
 
@@ -190,8 +237,9 @@ agent 工作流（寫進 SKILL.md，agent 不靠記憶）：
 
 1. **文獻基礎定版**：LITERATURE.md 每條結論有來源、有量測變項對照。
    驗收：架構每個指標都能指回文獻或實測證據。
-2. **語境探針 v1**：24 詞因子設計重跑，指標組合對人工裁決的
-   precision/recall 報告。驗收：能抓出踏實／下去、不誤殺知道／日記。
+2. **語境探針 v1/v2**：v1 全量 232 次已完成（delta 排序成立、
+   控制句污染已知）；v2 語料已備，待合成重測假陰性是否消失。
+   驗收：已知組排序與裁決一致、不誤殺 acceptable_slight 詞。
 3. **audit v1 逐字版**：對齊＋逐音節評分。驗收：標記位置與人工指出一致。
 4. **adapter 雙後端**：同一迴圈跑兩個 backend，證明換後端只換 profile。
 5. **loop A3 原型**：已知觸發全自動修正交付；新觸發正確停下來問人。
@@ -229,8 +277,8 @@ agent 工作流（寫進 SKILL.md，agent 不靠記憶）：
 ## 11. 收斂調整 P0（2026-12-30，見 CONVERGENCE.md）
 
 1. **資料一致性（P0-1）**：selftest 檢查 lexicon 標籤與 cases 試聽裁決
-   不矛盾；裁決寫回當回合跑 selftest。認真事件（裁決可接受但詞庫仍
-   avoid）為此檢查的回歸案例。
+   不矛盾；裁決寫回當回合跑 selftest。認真事件（裁決可接受但詞庫
+   一度仍 avoid，現已修正為 keep/acceptable_slight）為此檢查的回歸案例。
 2. **audit 三級用途（P0-2）**：離群擋（相對倍數離群才擋交付）、
    排序（delta/CoG 只排試聽順序）、裁決（只有人工試聽）。迴圈停止
    條件改為「已知問題清零＋離群通過＋顯著性未觸發」，不讀絕對分數。

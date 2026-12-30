@@ -22,9 +22,12 @@ r = rewrite(ORIG)
 check("自動改寫套用固定搭配", "今晚" in r["rewritten"] and "今早" in r["rewritten"]
       and "心裡很安穩" in r["rewritten"])
 check("語意改法交LLM不代改", any(h["word"] == "充實" for h in r["needs_llm"]))
-res = run_loop(ORIG, lambda t: "mock://a",
+res = run_loop(O, lambda t: "mock://a",
                lambda a, t: {"verdict": "in_gradient", "flags": []})
-check("迴圈可完成", res["stop_reason"] == "in_gradient")
+check("迴圈已知清零可交付", res["stop_reason"] == "delivered")
+res2 = run_loop(ORIG, lambda t: "mock://a",
+                lambda a, t: {"verdict": "in_gradient", "flags": []})
+check("迴圈未解已知問題不交付", res2["stop_reason"] == "needs_llm_rewrite")
 cal = calibrate([{"cog_hz": 4340, "verdict": "too_retroflex"},
                  {"cog_hz": 5280, "verdict": "acceptable"},
                  {"cog_hz": 5633, "verdict": "too_flat"}])
@@ -62,6 +65,72 @@ check("詞庫雙軌欄位完整",
       all("track" in e and "source" in e for e in _lex.values())
       and all(e.get("zhuyin_target") for e in _lex.values()
               if e["track"] == "heteronym"))
+
+# P1 check 改讀 lexicon：認真/事情不再誤標，老師/被拒正確標
+from check import check_report
+check("check O版通過", check_report(O)["ok"])
+check("check 認真事情不誤標",
+      check_report("他工作很認真，事情處理得很好。")["ok"])
+check("check 老師與被拒被標",
+      not check_report("老師今天教我們畫畫。")["ok"]
+      and not check_report("我資道這四情")["ok"])
+
+# P1 loop 三級停止：分數不參與判定，離群/顯著性擋交付，老師交人工
+def _audit_tier(outlier=True, salience=False, score=0):
+    return lambda a, t: {"metric_tier": {
+        "outlier_block": {"passed": outlier, "ratio": 1.0},
+        "ranking": {"score": score}, "verdict": None},
+        "flags": [], "salience_triggered": salience}
+check("loop 低分三關過仍交付",
+      run_loop(O, lambda t: "mock://a", _audit_tier(score=3000))["stop_reason"] == "delivered")
+check("loop 高分离群不過不交付",
+      run_loop(O, lambda t: "mock://a",
+               _audit_tier(outlier=False, score=6000))["stop_reason"] == "needs_human")
+check("loop 顯著性觸發不交付",
+      run_loop(O, lambda t: "mock://a",
+               _audit_tier(salience=True))["stop_reason"] == "needs_human")
+_calls = {"n": 0}
+def _synth_count(t):
+    _calls["n"] += 1
+    return "mock://a"
+check("loop 老師類交人工不合成",
+      run_loop("老師今天教我們畫畫。", _synth_count,
+               _audit_tier())["stop_reason"] == "needs_human"
+      and _calls["n"] == 0)
+
+# P2 adapter 雙後端降級：meta 異讀同音替換，luroufan no-op 不繼承 verified
+from adapters import degrade_text, get_profile, MetaTTSAdapter
+_src = "我早上研究垃圾，星期三再處理。"
+_meta = degrade_text(_src, "meta_tts")
+_luro = degrade_text(_src, "luroufan")
+check("adapter meta 降級替換", "言舊" in _meta["sent_text"] and "勒色" in _meta["sent_text"])
+check("adapter luroufan 異讀no-op不繼承",
+      "研究" in _luro["sent_text"] and "早上" in _luro["sent_text"])
+check("adapter profile 能力表完整",
+      all("input_capabilities" in get_profile(e)
+          and "deterministic" in get_profile(e)
+          for e in ("meta_tts", "luroufan")))
+_ad = MetaTTSAdapter(lambda t: "mock://audio")
+check("adapter 注入合成回 SynthResult",
+      _ad.synth(O)["backend"] == "meta_tts")
+
+# P2 rewrite IR 與約束
+check("rewrite IR與約束輸出",
+      "ir" in r and "constraints_checked" in r
+      and rewrite(O)["ir"] == [])
+
+# P2 audit 三級結構（無音檔時只驗介面存在與 verdict 永遠 None 設計）
+import audit as _audit_mod
+check("audit 逐音節介面存在",
+      callable(getattr(_audit_mod, "audit_audio", None))
+      and callable(getattr(_audit_mod, "overall_cog", None)))
+
+# 詞庫 source 用 profile 別名、dict 已標 superseded
+check("source.voice 為 profile 別名",
+      all(e["source"].get("voice") == "meta-voice-a" for e in _lex.values()))
+_dict = json.loads((_here/"dict.json").read_text())
+check("dict 標 superseded", "superseded" in json.dumps(_dict.get("_meta", {}),
+      ensure_ascii=False))
 
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)

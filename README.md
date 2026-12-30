@@ -60,6 +60,11 @@ python3 skill/taiwan-tts-rewrite/audit.py path/to/audio.mp3
 - [docs/VERIFICATION.md](docs/VERIFICATION.md)：需求追溯、已知缺口與 pilot 驗證結果
 - [docs/PLAN.md](docs/PLAN.md)：問題定義、資料源與授權邊界、管線與里程碑
 - [docs/MODULES.md](docs/MODULES.md)：五模組架構、audit 原理與 adapter 介面草案
+- [docs/BLUEPRINT.md](docs/BLUEPRINT.md)：修正與架構完善施工圖（P1/P2/P3）
+- [docs/GENERALIZATION.md](docs/GENERALIZATION.md)：跨引擎泛化測試與輸入能力矩陣
+- [docs/LISTENING.md](docs/LISTENING.md)：XAB 試聽協定；[docs/REGRESSION.md](docs/REGRESSION.md)：迴歸集
+- [docs/NOVEL-MINING.md](docs/NOVEL-MINING.md)／[docs/HETERONYM-MINING.md](docs/HETERONYM-MINING.md)：語料與異讀挖掘（統計）
+- [docs/AUDIT-ALIGNMENT.md](docs/AUDIT-ALIGNMENT.md)：逐音節對齊選型評估
 - [docs/LITERATURE.md](docs/LITERATURE.md)：文獻基礎（近合流、CoG、韻母環境、語域、過度矯正、感知多線索）與實測對照
 - [docs/probe-2026-12-30.md](docs/probe-2026-12-30.md)：24 詞探針批次——孤立探針量不出觸發字，下一步改語境探針
 - [AGENTS.md](AGENTS.md)：給協作 agent（Claude / Codex / OpenAI / Muse 等）的接手規範

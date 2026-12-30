@@ -7,28 +7,48 @@
 
 | 需求 | 設計落點 | 驗證方式 | 狀態 |
 |---|---|---|---|
-| 一鍵安裝進 Muse／其他 agent | install.py、manifest、INSTALL.md | 暫存目錄實裝＋selftest；本體實裝 | ✓ 已驗證 |
-| 裝完有顯著效果 | checker/analyze/rewrite | O 版通過、原稿被擋、固定搭配自動改 | ✓ 已驗證 |
-| 詞庫設計 | lexicon.json、LEXICON.md | 19 條種子、最長匹配、被拒封鎖測試 | ✓ 設計完整，覆蓋待擴 |
-| 自動迴圈 | loop.py 狀態機 | mock synth/audit 跑通三種停止原因 | ✓ 控制器完成，adapter 待接 |
-| 改善機制 | 裁決寫回 lexicon/cases/checker | A–O 版裁決已結構化留存 | ✓ 流程完成 |
-| 校正機制 | calibrate.py、profile 設計 | 樣本不足正確警告不可靠 | ✓ 機制完成，樣本待累積 |
-| 分析分工（程式≠語意） | ANALYSIS.md | needs_llm 項目程式不代改（selftest） | ✓ 已驗證 |
-| 文獻基礎 | LITERATURE.md | 每條結論對照量測變項 | ✓ 完成 |
-| 語境探針 | PROBE-DESIGN.md、probes/ 語料 | pilot 實跑（見下） | 進行中 |
+| 一鍵安裝進 Muse／其他 agent | install.py、manifest、INSTALL.md | 暫存目錄實裝＋selftest；本體實裝 | ✓ 已驗證（分層承諾見 INSTALL.md） |
+| 裝完有顯著效果 | checker/analyze/rewrite | O 版通過、原稿被擋、固定搭配自動改 | ✓ 文字層已驗證；引擎專屬條目不跨引擎繼承（見泛化測試） |
+| 詞庫設計 | lexicon.json（26 條，唯一程式權威）、LEXICON.md | 雙軌欄位（track/source/reading_source）、充實 context_condition 結構化、最長匹配、被拒封鎖測試 | ✓ 設計完整，覆蓋待擴（異讀軌僅 3 條 pending） |
+| 詞庫裁決現況 | lexicon.json label/strategy | 多裁決寫回：開始／事情／學生／時間／中國／處理 acceptable_slight（keep）、老師 trigger（avoid、無自動改法）、充實 trigger_contextual、雖然 pending | ✓ 已同步；認真 acceptable_slight（keep） |
+| 自動迴圈 | loop.py 狀態機 | mock synth/audit 跑通三種停止原因 | ✓ 控制器完成；三級停止條件實作中（程式組），adapter 待接 |
+| 改善機制 | 裁決寫回 lexicon/cases/文件（check 改讀 lexicon） | A–O 版裁決＋pilot／全量探針裁決已結構化留存（cases.json） | ✓ 流程完成 |
+| 校正機制 | calibrate.py、profile 設計 | 樣本不足正確警告不可靠；多裁決標籤已累積但仍單聽者單聲線 | ✓ 機制完成，樣本待累積 |
+| 分析分工（程式≠語意） | ANALYSIS.md | needs_llm 項目程式不代改（selftest）；顯著性分流（長文本放寬 trigger_contextual、異讀不放寬） | ✓ 已驗證 |
+| 文獻基礎 | LITERATURE.md | 每條結論對照量測變項；假設 4 已否證、假設 1 部分驗證（見 LITERATURE §3） | ✓ 完成 |
+| 語境探針 | PROBE-DESIGN.md、probes/context-probe-v1.json（v1.1） | pilot 32 次＋全量 232 次合成 0 失敗（見下與 probe-full-2026-12-30.md） | ✓ v1 全量完成；v2 語料已備（probes/context-probe-v2.json），待合成重測 |
+| 跨引擎泛化 | GENERALIZATION.md | 三引擎 180 次合成 0 失敗：流程與概念泛化、數字與條目不泛化、verified 不跨引擎實證 | ✓ 已驗證（限制見該檔） |
+| 回歸測試 | selftest.py（現 12 項：一致性、顯著性、雙軌等） | 全過 | ✓ 運作中；將擴充跑迴歸集（REGRESSION.md）與 check 一致性 |
+| 試聽協定 | LISTENING.md（XAB 成對比較＋固定錨點＋標露餡字） | 協定文件完成 | 待下批試聽（雖然＋異讀種子）照協定執行 |
 
 ## 已知缺口（不假裝完成）
 
-1. **audit 逐音節定位未實作**：目前整段 CoG＋摩擦幀；逐字版需強制對齊
-   （MFA/WhisperX 選型未定）。整段指標只能相對排序。
-2. **synth adapter 未實作**：loop.py 以注入函式運作，agent 自備合成；
-   統一 adapter 介面已定版草案，雙後端驗證未做。
-3. **詞庫覆蓋小**：core 19 條；大規模差異萃取（教育部辭典管線）未跑。
-4. **校準樣本不足**：acceptable 標籤僅 1 個整段樣本，門檻不可靠，
-   calibrate.py 已正確警告；需探針＋裁決累積。
-5. **單一聽者、單一聲線**：verified 結論不跨聲線、不代表普遍聽感。
-6. **語意判斷依賴 LLM**：台灣慣用與語意保留無程式保證，
-   靠 LLM 判斷＋人類試聽背書；這是設計選擇，不是缺漏，但須明說。
+1. **audit 逐音節定位未實作**（未解，P2）：目前整段 CoG＋摩擦幀；
+   全量探針已證整段 delta 受控制句污染（早上／晚上／可是假陰性），
+   逐音節是正解。選型評估見 AUDIT-ALIGNMENT.md（能量切分過渡→
+   MFA 正解，安裝 spike 未做）；整段指標只能相對排序。
+2. **synth adapter 未實作**（未解，P2）：loop.py 以注入函式運作，
+   agent 自備合成；adapter 能力表（input_capabilities）與 IR 降級
+   已有設計（ARCHITECTURE §3.3、GENERALIZATION），雙後端驗證未做。
+   loop 三級停止條件由程式組實作中，文件已定版。
+3. **詞庫覆蓋小**（部分進展）：core 26 條、雙軌欄位已補；異讀軌
+   僅研究／垃圾／星期 3 條 pending，大規模差異萃取（教育部辭典
+   本機挖掘管線，BLUEPRINT §3.5）未跑。雖然仍 pending 待裁決。
+4. **校準樣本不足**（部分進展）：已有多詞裁決標籤（acceptable_slight
+   七詞、trigger 老師、trigger_contextual 充實等），不再是單一樣本；
+   但仍不足以定可靠門檻，calibrate.py 樣本不足警告維持，
+   需探針 v2＋XAB 裁決持續累積。
+5. **單一聽者、單一聲線**（結構限制）：verified 是決策權威而非
+   普遍聽感；泛化測試已實證 verified 不跨引擎繼承（O 版效益逐
+   引擎縮減至反向、異讀替換在台灣訓練引擎為 no-op）。第二聽者
+   欄位已預留於 Verdict schema（LISTENING.md）。
+6. **語意判斷依賴 LLM**（設計選擇）：台灣慣用與語意保留無程式保證，
+   靠 LLM 判斷＋人類試聽背書；須明說，不假裝程式可驗。
+7. **探針 v2 未合成**（新增）：v2 語料已備（目標詞避邊界兩音節、
+   每詞 3 控制詞、control 正常帶旗標、文體因子），假陰性是否
+   消失待重測（CONVERGENCE 實驗一）；delta 退役與否以該結果判定。
+8. **稽核日誌與迴歸集未實作**（P2）：迴歸集設計見 REGRESSION.md，
+   selftest 將擴充跑迴歸集；append-only 稽核日誌未做，交付尚不可重播。
 
 ## 探針可行性 pilot
 
@@ -116,3 +136,23 @@ pilot 結果記錄於本檔下方（執行後回填），音檔不進 repo。
 - 韻律層新證據：句尾「西」長音不足像短音、「明天」的明帶一點
   中國口音——非捲舌聲母也能帶口音，audit 須加句尾拉長與
   元音/韻律維度，與捲舌分開評。
+
+### 全量探針完成狀態（2026-12-30，232 次）
+
+v1.1 配對控制全量跑完 232 次合成、0 失敗（報告見
+probe-full-2026-12-30.md）。結論：絕對整段 CoG 分不開已知組
+（pilot 分開屬小樣本巧合）；delta 方向較好（踏實 −1,294、
+充實 −988 最負）但控制句品質是瓶頸（早上／晚上／可是假陰性、
+城市／開始／支持控制詞污染）。delta 定位為排序工具，永不自動
+標籤；探針 v2 以避邊界、多控制詞、control 正常帶旗標修正，
+重測結果決定 delta 去留。
+
+### 跨引擎泛化測試（2026-12-30，180 次）
+
+三引擎同文對照 180 次合成、0 失敗（詳見 GENERALIZATION.md）：
+流程與概念（文字端決定讀音、雙軌、顯著性、audit 三級、試聽
+權威、同引擎相對排序）泛化；所有數字與條目（CoG 門檻、delta
+幅度、觸發清單、異讀替換、重複次數）不泛化。verified 不跨
+引擎繼承由此得到實證，新引擎須先跑矩陣建 profile（INSTALL.md
+分層承諾）。限制：第二聲線僅同合成器近似、真第二引擎僅一個
+台灣訓練引擎、無 ASR 與人工試聽，異讀正確性只到聲學證據層。

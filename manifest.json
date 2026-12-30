@@ -1,1 +1,17 @@
-{"autonomy_level":"A1 (A3 loop controller included, synth/audit injected by agent)","description":"Agent plugin that rewrites scripts and audits audio so mainstream TTS speaks Taiwan-accented Mandarin.","entry":"skill/taiwan-tts-rewrite/SKILL.md","install":"python3 install.py","name":"taiwan-tts-modification","requires":{"optional":["ffmpeg","numpy (audit.py only)"],"python":">=3.10"},"selftest":"python3 skill/taiwan-tts-rewrite/selftest.py","skill":"skill/taiwan-tts-rewrite","version":"0.2.0"}
+{
+ "autonomy_level": "A2 (A3 loop controller + adapters; synth injected by agent)",
+ "description": "Agent plugin that rewrites scripts and audits audio so mainstream TTS speaks Taiwan-accented Mandarin.",
+ "entry": "skill/taiwan-tts-rewrite/SKILL.md",
+ "install": "python3 install.py",
+ "name": "taiwan-tts-modification",
+ "requires": {
+  "optional": [
+   "ffmpeg",
+   "numpy (audit.py only)"
+  ],
+  "python": ">=3.10"
+ },
+ "selftest": "python3 skill/taiwan-tts-rewrite/selftest.py",
+ "skill": "skill/taiwan-tts-rewrite",
+ "version": "0.3.0"
+}

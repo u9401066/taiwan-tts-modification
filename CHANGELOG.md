@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- Blueprint P1/P2 construction (2026-12-30): check.py reads lexicon
+  (認真/事情 drift fixed); loop three-tier stop condition + append-only
+  audit log; per-syllable energy audit (MFA feasibility in
+  docs/AUDIT-ALIGNMENT.md); synth adapters with input_capabilities and
+  IR degradation (meta_tts/luroufan); rewrite IR + constraints;
+  dict.json superseded, lexicon sole authority, source.voice profile
+  alias; docs sync (VERIFICATION/LITERATURE/ARCHITECTURE/SKILL/INSTALL/
+  AGENTS), probe v2 corpus, LISTENING XAB protocol, REGRESSION set;
+  tools/mine_heteronyms.py + tools/mine_novel.py with NOVEL-MINING
+  candidates (statistics only, no source text); tools/engine_probe.py
+  new-engine onboarding plan. selftest expanded to 28 checks.
+  Deferred: probe v2 synthesis, XAB first batch, MFA install spike,
+  real-dictionary mining run (needs local download).
+
 - Cross-engine generalization test (docs/GENERALIZATION.md):
   process/concepts generalize, numbers/entries do not; verified
   never inherits across engines. Engine input-capability matrix
