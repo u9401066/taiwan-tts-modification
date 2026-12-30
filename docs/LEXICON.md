@@ -48,3 +48,12 @@
 3. 批次試聽：候選嵌載體句合成，人工裁決 → verified/rejected 寫回。
 4. 迴圈回饋：loop 中 audit 標出的新觸發自動進 candidate inbox，
    附量測數據；人工裁決後才進 core。
+
+## 雙軌與條目欄位補充（2026-12-30 調查納入）
+
+- 條目加 `track`：`heteronym`（異讀，對錯優先）或 `retroflex`
+  （捲舌程度）；異讀條目附注音目標形 `zhuyin_target`，供 IR 降級。
+- 條目必填來源欄位：`engine`、`voice`、`version`、`date`；
+  verified 只對該引擎＋聲音成立，不跨引擎繼承。
+- 挖掘流程借 ai-muninn 差異標記與相對倍數離群檢查、jt-live-whisper
+  五層讀音決策順序與「只標與模型預設不同處」。

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Research survey (projects, papers, web/corpus sources) and design
+  adoption: heteronym/retroflex dual track, reading IR, prosody
+  metrics (neutral tone, boundary), paired-comparison listening.
+
 - Full context probe (232 syntheses, paired controls) results and
   listening verdicts: 老師 trigger; 時間/認真/中國/處理 acceptable;
   delta ranks candidates but never auto-labels; prosody layer noted.
