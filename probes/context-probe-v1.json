@@ -59,7 +59,7 @@
    "final": "今天真的很充實。",
    "final_class": "apical",
    "initial": "ch/sh",
-   "label": "unknown",
+   "label": "trigger_contextual",
    "medial": "今天過得很充實，我學到很多東西。",
    "register": "formal_compound",
    "word": "充實"
@@ -84,7 +84,7 @@
    "final": "那邊有一個學生。",
    "final_class": "eng",
    "initial": "sh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "那個學生每天都很早到學校念書。",
    "register": "daily",
    "word": "學生"
@@ -125,7 +125,7 @@
    "final": "明天再談這件事情。",
    "final_class": "apical",
    "initial": "sh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "這件事情先放著，我們明天再慢慢談。",
    "register": "daily",
    "word": "事情"
@@ -192,7 +192,7 @@
    "final": "我們現在就開始。",
    "final_class": "apical",
    "initial": "sh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "我們明天一早開始，先把材料準備好。",
    "register": "daily",
    "word": "開始"

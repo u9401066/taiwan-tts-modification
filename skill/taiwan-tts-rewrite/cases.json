@@ -76,5 +76,40 @@
  "purpose": "試聽回歸案例：每次改規則後，用同一段重跑 checker，確認被拒 pattern 不再出現",
  "audio_included": false,
  "audio_note": "合成音檔不進 repo（條款出處未明）；僅保留台詞與人工裁決。未附 text 的早期版本台詞見 rules.json 對應證據。",
- "calibration": "O版定案；同一 Meta TTS 聲線、單一聽者"
+ "calibration": "O版定案；同一 Meta TTS 聲線、單一聽者",
+ "probe_verdicts": [
+  {
+   "word": "充實",
+   "text": "今天過得很充實，我學到很多東西。",
+   "cog_hz_median": 4111,
+   "verdict": "嚴格聽確實帶捲舌；但大量文本播放時不易注意到。充實多半拉長音，語境短音時更不明顯（2026-12-30 pilot 試聽裁決）",
+   "label": "trigger_contextual",
+   "date": "2026-12-30",
+   "carrier_note": "句尾「東西」的西為稍長音非短音，載體句尾拉長效應，配對控制須匹配"
+  },
+  {
+   "word": "開始",
+   "text": "我們明天一早開始，先把材料準備好。",
+   "cog_hz_median": 4268,
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "事情",
+   "text": "這件事情先放著，我們明天再慢慢談。",
+   "cog_hz_median": 4407,
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "學生",
+   "text": "那個學生每天都很早到學校念書。",
+   "cog_hz_median": 4424,
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  }
+ ]
 }
