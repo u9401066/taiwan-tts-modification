@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Cross-engine generalization test (docs/GENERALIZATION.md):
+  process/concepts generalize, numbers/entries do not; verified
+  never inherits across engines. Engine input-capability matrix
+  and insight-transfer rules added; more engines in backlog.
+
 - Blueprint (docs/BLUEPRINT.md): current-state audit D1-D16, target
   architecture schemas, P1/P2/P3 fix plan with acceptance criteria.
   P1 landed: lexicon dual-track fields (heteronym/retroflex),
