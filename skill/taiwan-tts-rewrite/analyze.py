@@ -10,7 +10,7 @@ import json, pathlib, sys
 
 HERE = pathlib.Path(__file__).parent
 LEX = json.loads((HERE / "lexicon.json").read_text(encoding="utf-8"))
-RETRO = set("之知真這中重主住專轉裝張找照朝長常場唱車吃遲持城成承出處春純床窗書說手收受上傷商生聲身深什善山閃曬誰水睡數樹熟刷雙爽日人讓如果然後認熱入弱十是事實時始使世市試室視適釋充踏雖")
+RETRO = set("之知真這中重主住專轉裝張找照朝長常場唱車吃遲持城成承出處春純床窗書說手收受上傷商生聲身深什善山閃曬誰水睡數樹熟刷雙爽日人讓如果然後認熱入弱十是事實時始使世市試室視適釋充踏雖師識")
 
 def risk(entry, text, start):
     """可解釋的風險分數 0-1：每個加分都對應文獻變項或試聽證據。"""

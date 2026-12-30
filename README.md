@@ -56,6 +56,8 @@ python3 skill/taiwan-tts-rewrite/audit.py path/to/audio.mp3
 - [docs/INSTALL.md](docs/INSTALL.md)：一鍵安裝流程與裝完立刻有的效果
 - [docs/LEXICON.md](docs/LEXICON.md)：詞庫分層、欄位、匹配與擴充管線
 - [docs/ANALYSIS.md](docs/ANALYSIS.md)：程式／LLM／人類分工，文獻如何變成程式變項
+- [docs/PROBE-DESIGN.md](docs/PROBE-DESIGN.md) 與 [probes/](probes/context-probe-v1.json)：語境探針因子設計與 24 詞語料
+- [docs/VERIFICATION.md](docs/VERIFICATION.md)：需求追溯、已知缺口與 pilot 驗證結果
 - [docs/PLAN.md](docs/PLAN.md)：問題定義、資料源與授權邊界、管線與里程碑
 - [docs/MODULES.md](docs/MODULES.md)：五模組架構、audit 原理與 adapter 介面草案
 - [docs/LITERATURE.md](docs/LITERATURE.md)：文獻基礎（近合流、CoG、韻母環境、語域、過度矯正、感知多線索）與實測對照

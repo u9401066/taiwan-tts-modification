@@ -1,0 +1,219 @@
+{
+ "design": {
+  "controls": "已知觸發 踏實/下去、已知可接受 知道/這樣/日記/吃飯，其餘 unknown",
+  "final_subset": "8 詞加句尾版，測位置/重音效應",
+  "labels": "人工裁決為唯一標籤來源；量測先行、裁決校準",
+  "medial": "24 詞各一句自然句，目標詞在句中非句尾位置，載體句其他捲舌字盡量 ≤2",
+  "metrics": [
+   "whole_cog_hz",
+   "friction_frames",
+   "duration_s",
+   "repeat_variance"
+  ],
+  "repeats": "每句合成 3 次，量逐次不穩定性（踏實案例）"
+ },
+ "items": [
+  {
+   "final_class": "ong",
+   "initial": "zh",
+   "label": "unknown",
+   "medial": "他下個月要去中國出差，先把票買好。",
+   "register": "daily",
+   "word": "中國"
+  },
+  {
+   "final_class": "u",
+   "initial": "ch",
+   "label": "unknown",
+   "medial": "這份文件我先處理，你等我一下就好。",
+   "register": "daily",
+   "word": "處理"
+  },
+  {
+   "final_class": "ang",
+   "initial": "zh",
+   "label": "acceptable",
+   "medial": "你這樣慢慢來就好，不用太趕。",
+   "register": "daily",
+   "word": "這樣"
+  },
+  {
+   "final": "睡前我一定會寫日記。",
+   "final_class": "i",
+   "initial": "r",
+   "label": "acceptable",
+   "medial": "我睡前都會寫日記，把心情記下來。",
+   "register": "daily",
+   "word": "日記"
+  },
+  {
+   "final": "這件事我早就知道。",
+   "final_class": "ao",
+   "initial": "zh",
+   "label": "acceptable",
+   "medial": "我知道你很累，先坐下來休息一下。",
+   "register": "daily",
+   "word": "知道"
+  },
+  {
+   "final": "今天真的很充實。",
+   "final_class": "apical",
+   "initial": "ch/sh",
+   "label": "unknown",
+   "medial": "今天過得很充實，我學到很多東西。",
+   "register": "formal_compound",
+   "word": "充實"
+  },
+  {
+   "final_class": "ang",
+   "initial": "sh",
+   "label": "trigger_avoid",
+   "medial": "我們晚上一起吃飯，你先訂位子。",
+   "register": "daily",
+   "word": "晚上"
+  },
+  {
+   "final_class": "ang",
+   "initial": "sh",
+   "label": "trigger_avoid",
+   "medial": "我早上先去跑步，回來再吃早餐。",
+   "register": "daily",
+   "word": "早上"
+  },
+  {
+   "final": "那邊有一個學生。",
+   "final_class": "eng",
+   "initial": "sh",
+   "label": "unknown",
+   "medial": "那個學生每天都很早到學校念書。",
+   "register": "daily",
+   "word": "學生"
+  },
+  {
+   "final_class": "en",
+   "initial": "zh",
+   "label": "unknown",
+   "medial": "我真的很喜歡這首歌，旋律很好聽。",
+   "register": "daily",
+   "word": "真的"
+  },
+  {
+   "final_class": "apical",
+   "initial": "ch/sh",
+   "label": "unknown",
+   "medial": "靠海的城市，傍晚風很舒服。",
+   "register": "daily",
+   "word": "城市"
+  },
+  {
+   "final_class": "i",
+   "initial": "ch",
+   "label": "acceptable",
+   "medial": "我們先吃飯，慢慢聊就好。",
+   "register": "daily",
+   "word": "吃飯"
+  },
+  {
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "unknown",
+   "medial": "我明天有時間，可以陪你去買東西。",
+   "register": "daily",
+   "word": "時間"
+  },
+  {
+   "final": "明天再談這件事情。",
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "unknown",
+   "medial": "這件事情先放著，我們明天再慢慢談。",
+   "register": "daily",
+   "word": "事情"
+  },
+  {
+   "final_class": "apical",
+   "initial": "r/sh",
+   "label": "unknown",
+   "medial": "我認識他很久了，他人很好。",
+   "register": "daily",
+   "word": "認識"
+  },
+  {
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "trigger_avoid",
+   "medial": "我想去，可是明天一早有會議。",
+   "register": "daily",
+   "word": "可是"
+  },
+  {
+   "final_class": "apical",
+   "initial": "zh/ch",
+   "label": "unknown",
+   "medial": "我很支持你的想法，我們一起努力。",
+   "register": "formal_compound",
+   "word": "支持"
+  },
+  {
+   "final_class": "apical",
+   "initial": "sh/ch",
+   "label": "unknown",
+   "medial": "媽媽去市場買菜，晚餐吃青菜。",
+   "register": "daily",
+   "word": "市場"
+  },
+  {
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "unknown",
+   "medial": "老師今天教我們畫畫，大家都很開心。",
+   "register": "daily",
+   "word": "老師"
+  },
+  {
+   "final": "他就這樣一路忙下去。",
+   "final_class": "u",
+   "initial": "x/q",
+   "label": "trigger_watch",
+   "medial": "他就一路忙下去，連午飯都忘了吃。",
+   "register": "daily",
+   "word": "下去"
+  },
+  {
+   "final": "我最喜歡的感覺，就是踏實。",
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "trigger_unstable",
+   "medial": "我覺得心裡很踏實，今晚可以好好休息。",
+   "register": "formal_compound",
+   "word": "踏實"
+  },
+  {
+   "final": "我們現在就開始。",
+   "final_class": "apical",
+   "initial": "sh",
+   "label": "unknown",
+   "medial": "我們明天一早開始，先把材料準備好。",
+   "register": "daily",
+   "word": "開始"
+  },
+  {
+   "final_class": "en",
+   "initial": "r/zh",
+   "label": "unknown",
+   "medial": "他工作很認真，每次都提前做完。",
+   "register": "formal_compound",
+   "word": "認真"
+  },
+  {
+   "final_class": "an",
+   "initial": "r",
+   "label": "unknown",
+   "medial": "雖然有點累，我想先休息一下。",
+   "register": "daily",
+   "word": "雖然"
+  }
+ ],
+ "purpose": "語境探針：目標詞嵌流暢句中段量測，取代已證明無效的孤立引用式探針",
+ "version": "1.0.0"
+}
