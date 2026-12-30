@@ -261,6 +261,66 @@
    "final_class": "ue",
    "register": "daily",
    "evidence": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）；pilot 句中 CoG 中位數 4424Hz"
+  },
+  {
+   "word": "老師",
+   "strategy": "avoid",
+   "replacement": null,
+   "auto_apply": false,
+   "status": "verified",
+   "label": "trigger",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "evidence": "師有非常明顯捲舌音（2026-12-30 全量探針試聽裁決）；delta -1007。改法待 LLM 依語境（教練/先生/姓名+稱謂），不可平替"
+  },
+  {
+   "word": "中國",
+   "strategy": "keep",
+   "replacement": null,
+   "auto_apply": false,
+   "status": "verified",
+   "label": "acceptable_slight",
+   "initial": "zh",
+   "final_class": "ong",
+   "register": "daily",
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -775"
+  },
+  {
+   "word": "處理",
+   "strategy": "keep",
+   "replacement": null,
+   "auto_apply": false,
+   "status": "verified",
+   "label": "acceptable_slight",
+   "initial": "ch",
+   "final_class": "u",
+   "register": "daily",
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -687"
+  },
+  {
+   "word": "時間",
+   "strategy": "keep",
+   "replacement": null,
+   "auto_apply": false,
+   "status": "verified",
+   "label": "acceptable_slight",
+   "initial": "sh",
+   "final_class": "apical",
+   "register": "daily",
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -1440；間為短音無捲舌，delta 最負屬載體/控制效應非目標詞；句尾西長音不足、明天明帶一點中國口音（韻律層）"
+  },
+  {
+   "word": "明天",
+   "strategy": "keep",
+   "replacement": null,
+   "auto_apply": false,
+   "status": "pending",
+   "label": "watch_prosody",
+   "initial": "m",
+   "final_class": "ian",
+   "register": "daily",
+   "evidence": "明稍微帶一點中國口音（2026-12-30 試聽觀察，非捲舌聲母，屬韻律/元音層），待專門探針"
   }
  ],
  "rejected_patterns": [

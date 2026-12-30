@@ -5,29 +5,34 @@
   "labels": "人工裁決為唯一標籤來源；量測先行、裁決校準",
   "medial": "24 詞各一句自然句，目標詞在句中非句尾位置，載體句其他捲舌字盡量 ≤2",
   "metrics": [
-   "whole_cog_hz",
-   "friction_frames",
+   "whole_cog_hz_median",
+   "cog_range",
+   "control_cog_hz_median",
+   "delta_cog_hz",
    "duration_s",
-   "repeat_variance"
+   "carrier_retroflex_density"
   ],
-  "repeats": "每句合成 3 次，量逐次不穩定性（踏實案例）"
+  "repeats": "每句合成 5 次取中位數（pilot 修正：逐次不穩定普遍，3 次不足）",
+  "paired_control": "每詞一句配對控制句：同載體、目標詞換中性詞（無捲舌聲母），控制句合成 3 次取中位數；目標效應=目標中位數-控制中位數，扣載體與句尾拉長效應"
  },
  "items": [
   {
    "final_class": "ong",
    "initial": "zh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "他下個月要去中國出差，先把票買好。",
    "register": "daily",
-   "word": "中國"
+   "word": "中國",
+   "control_medial": "他下個月要去台灣出差，先把票買好。"
   },
   {
    "final_class": "u",
    "initial": "ch",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "這份文件我先處理，你等我一下就好。",
    "register": "daily",
-   "word": "處理"
+   "word": "處理",
+   "control_medial": "這份文件我先辦理，你等我一下就好。"
   },
   {
    "final_class": "ang",
@@ -35,7 +40,8 @@
    "label": "acceptable",
    "medial": "你這樣慢慢來就好，不用太趕。",
    "register": "daily",
-   "word": "這樣"
+   "word": "這樣",
+   "control_medial": "你那樣慢慢來就好，不用太趕。"
   },
   {
    "final": "睡前我一定會寫日記。",
@@ -44,7 +50,8 @@
    "label": "acceptable",
    "medial": "我睡前都會寫日記，把心情記下來。",
    "register": "daily",
-   "word": "日記"
+   "word": "日記",
+   "control_medial": "我睡前都會寫筆記，把心情記下來。"
   },
   {
    "final": "這件事我早就知道。",
@@ -53,7 +60,8 @@
    "label": "acceptable",
    "medial": "我知道你很累，先坐下來休息一下。",
    "register": "daily",
-   "word": "知道"
+   "word": "知道",
+   "control_medial": "我明白你很累，先坐下來休息一下。"
   },
   {
    "final": "今天真的很充實。",
@@ -62,7 +70,8 @@
    "label": "trigger_contextual",
    "medial": "今天過得很充實，我學到很多東西。",
    "register": "formal_compound",
-   "word": "充實"
+   "word": "充實",
+   "control_medial": "今天過得很開心，我學到很多東西。"
   },
   {
    "final_class": "ang",
@@ -70,7 +79,8 @@
    "label": "trigger_avoid",
    "medial": "我們晚上一起吃飯，你先訂位子。",
    "register": "daily",
-   "word": "晚上"
+   "word": "晚上",
+   "control_medial": "我們今晚一起吃飯，你先訂位子。"
   },
   {
    "final_class": "ang",
@@ -78,7 +88,8 @@
    "label": "trigger_avoid",
    "medial": "我早上先去跑步，回來再吃早餐。",
    "register": "daily",
-   "word": "早上"
+   "word": "早上",
+   "control_medial": "我今早先去跑步，回來再吃早餐。"
   },
   {
    "final": "那邊有一個學生。",
@@ -87,7 +98,8 @@
    "label": "acceptable_slight",
    "medial": "那個學生每天都很早到學校念書。",
    "register": "daily",
-   "word": "學生"
+   "word": "學生",
+   "control_medial": "那個同學每天都很早到學校念書。"
   },
   {
    "final_class": "en",
@@ -95,7 +107,8 @@
    "label": "unknown",
    "medial": "我真的很喜歡這首歌，旋律很好聽。",
    "register": "daily",
-   "word": "真的"
+   "word": "真的",
+   "control_medial": "我的確很喜歡這首歌，旋律很好聽。"
   },
   {
    "final_class": "apical",
@@ -103,7 +116,8 @@
    "label": "unknown",
    "medial": "靠海的城市，傍晚風很舒服。",
    "register": "daily",
-   "word": "城市"
+   "word": "城市",
+   "control_medial": "靠海的地方，傍晚風很舒服。"
   },
   {
    "final_class": "i",
@@ -111,15 +125,17 @@
    "label": "acceptable",
    "medial": "我們先吃飯，慢慢聊就好。",
    "register": "daily",
-   "word": "吃飯"
+   "word": "吃飯",
+   "control_medial": "我們先用餐，慢慢聊就好。"
   },
   {
    "final_class": "apical",
    "initial": "sh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "我明天有時間，可以陪你去買東西。",
    "register": "daily",
-   "word": "時間"
+   "word": "時間",
+   "control_medial": "我明天有空檔，可以陪你去買東西。"
   },
   {
    "final": "明天再談這件事情。",
@@ -128,7 +144,8 @@
    "label": "acceptable_slight",
    "medial": "這件事情先放著，我們明天再慢慢談。",
    "register": "daily",
-   "word": "事情"
+   "word": "事情",
+   "control_medial": "這份工作先放著，我們明天再慢慢談。"
   },
   {
    "final_class": "apical",
@@ -136,7 +153,8 @@
    "label": "unknown",
    "medial": "我認識他很久了，他人很好。",
    "register": "daily",
-   "word": "認識"
+   "word": "認識",
+   "control_medial": "他是我的朋友，他人很好。"
   },
   {
    "final_class": "apical",
@@ -144,7 +162,8 @@
    "label": "trigger_avoid",
    "medial": "我想去，可是明天一早有會議。",
    "register": "daily",
-   "word": "可是"
+   "word": "可是",
+   "control_medial": "我想去，不過明天一早有會議。"
   },
   {
    "final_class": "apical",
@@ -152,7 +171,8 @@
    "label": "unknown",
    "medial": "我很支持你的想法，我們一起努力。",
    "register": "formal_compound",
-   "word": "支持"
+   "word": "支持",
+   "control_medial": "我很贊同你的想法，我們一起努力。"
   },
   {
    "final_class": "apical",
@@ -160,15 +180,17 @@
    "label": "unknown",
    "medial": "媽媽去市場買菜，晚餐吃青菜。",
    "register": "daily",
-   "word": "市場"
+   "word": "市場",
+   "control_medial": "媽媽去菜店買菜，晚餐吃青菜。"
   },
   {
    "final_class": "apical",
    "initial": "sh",
-   "label": "unknown",
+   "label": "trigger",
    "medial": "老師今天教我們畫畫，大家都很開心。",
    "register": "daily",
-   "word": "老師"
+   "word": "老師",
+   "control_medial": "教練今天教我們畫畫，大家都很開心。"
   },
   {
    "final": "他就這樣一路忙下去。",
@@ -177,7 +199,8 @@
    "label": "trigger_watch",
    "medial": "他就一路忙下去，連午飯都忘了吃。",
    "register": "daily",
-   "word": "下去"
+   "word": "下去",
+   "control_medial": "他就一路忙不停，連午飯都忘了吃。"
   },
   {
    "final": "我最喜歡的感覺，就是踏實。",
@@ -186,7 +209,8 @@
    "label": "trigger_unstable",
    "medial": "我覺得心裡很踏實，今晚可以好好休息。",
    "register": "formal_compound",
-   "word": "踏實"
+   "word": "踏實",
+   "control_medial": "我覺得心裡很安穩，今晚可以好好休息。"
   },
   {
    "final": "我們現在就開始。",
@@ -195,15 +219,17 @@
    "label": "acceptable_slight",
    "medial": "我們明天一早開始，先把材料準備好。",
    "register": "daily",
-   "word": "開始"
+   "word": "開始",
+   "control_medial": "我們明天一早動工，先把材料準備好。"
   },
   {
    "final_class": "en",
    "initial": "r/zh",
-   "label": "unknown",
+   "label": "acceptable_slight",
    "medial": "他工作很認真，每次都提前做完。",
    "register": "formal_compound",
-   "word": "認真"
+   "word": "認真",
+   "control_medial": "他工作很用心，每次都提前做完。"
   },
   {
    "final_class": "an",
@@ -211,9 +237,10 @@
    "label": "unknown",
    "medial": "雖然有點累，我想先休息一下。",
    "register": "daily",
-   "word": "雖然"
+   "word": "雖然",
+   "control_medial": "就算有點累，我想先休息一下。"
   }
  ],
  "purpose": "語境探針：目標詞嵌流暢句中段量測，取代已證明無效的孤立引用式探針",
- "version": "1.0.0"
+ "version": "1.1.0"
 }

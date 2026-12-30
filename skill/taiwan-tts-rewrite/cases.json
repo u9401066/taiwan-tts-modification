@@ -110,6 +110,54 @@
    "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
    "label": "acceptable_slight",
    "date": "2026-12-30"
+  },
+  {
+   "word": "老師",
+   "text": "老師今天教我們畫畫，大家都很開心。",
+   "delta_cog_hz": -1007,
+   "verdict": "師有非常明顯捲舌音",
+   "label": "trigger",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "時間",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "delta_cog_hz": -1440,
+   "verdict": "句尾東西的西長音不夠、像短音（載體句尾拉長不足，時間本身未裁決）",
+   "label": "pending_carrier",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "認真",
+   "text": "他工作很認真，每次都提前做完。",
+   "delta_cog_hz": -1373,
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "中國",
+   "text": "他下個月要去中國出差，先把票買好。",
+   "delta_cog_hz": -775,
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "處理",
+   "text": "這份文件我先處理，你等我一下就好。",
+   "delta_cog_hz": -687,
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
+  },
+  {
+   "word": "時間",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "delta_cog_hz": -1440,
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "label": "acceptable_slight",
+   "date": "2026-12-30"
   }
  ]
 }

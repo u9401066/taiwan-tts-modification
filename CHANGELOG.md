@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Full context probe (232 syntheses, paired controls) results and
+  listening verdicts: 老師 trigger; 時間/認真/中國/處理 acceptable;
+  delta ranks candidates but never auto-labels; prosody layer noted.
+
 - 一鍵安裝：install.py（偵測 skills 目錄、備份舊版、安裝後 selftest）、
   manifest.json、docs/INSTALL.md。
 - 詞庫：lexicon.json（19 條分層設計）+ docs/LEXICON.md；
