@@ -26,6 +26,12 @@ Taiwan Mandarin retroflex weakening is a gradient near-merger: the contrast shri
 - **loop 自主改進**（規劃中）：改寫 → 合成 → 審查 → 超標自動改寫重合成，落入台灣自然梯度才交付。
 - **learn 學習**（流程已定）：每次人工試聽裁決寫回規則與回歸案例；被拒規則保留不刪，避免重犯。
 
+## 一鍵安裝（給 agent）
+
+使用者只要說「安裝這個 skill：https://github.com/u9401066/taiwan-tts-modification」，
+agent 自行 clone、跑 `python3 install.py`（自動偵測 skills 目錄、安裝後跑
+selftest 驗證），不把指令丟回給使用者。細節見 [docs/INSTALL.md](docs/INSTALL.md)。
+
 ## Quick start
 
 合成中文台詞前，先跑檢查器：
@@ -46,9 +52,13 @@ python3 skill/taiwan-tts-rewrite/audit.py path/to/audio.mp3
 
 ## 文件
 
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：文獻→分析變項→決策→自主迴圈的完整架構與資料契約
+- [docs/INSTALL.md](docs/INSTALL.md)：一鍵安裝流程與裝完立刻有的效果
+- [docs/LEXICON.md](docs/LEXICON.md)：詞庫分層、欄位、匹配與擴充管線
+- [docs/ANALYSIS.md](docs/ANALYSIS.md)：程式／LLM／人類分工，文獻如何變成程式變項
 - [docs/PLAN.md](docs/PLAN.md)：問題定義、資料源與授權邊界、管線與里程碑
 - [docs/MODULES.md](docs/MODULES.md)：五模組架構、audit 原理與 adapter 介面草案
-- [docs/LITERATURE.md](docs/LITERATURE.md)：台灣華語捲舌近合流文獻粗整理
+- [docs/LITERATURE.md](docs/LITERATURE.md)：文獻基礎（近合流、CoG、韻母環境、語域、過度矯正、感知多線索）與實測對照
 - [docs/probe-2026-12-30.md](docs/probe-2026-12-30.md)：24 詞探針批次——孤立探針量不出觸發字，下一步改語境探針
 - [AGENTS.md](AGENTS.md)：給協作 agent（Claude / Codex / OpenAI / Muse 等）的接手規範
 

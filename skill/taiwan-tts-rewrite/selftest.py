@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""安裝後自我驗證：O 版通過、原稿被擋、被拒 pattern 被擋、迴圈與校正可跑。
+用法: python3 selftest.py   （全過 exit 0，任一失敗 exit 1）
+"""
+import sys
+from analyze import analyze
+from rewrite import rewrite
+from loop import run_loop
+from calibrate import calibrate
+
+O = "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很安穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。"
+ORIG = "十二月三十日，晚上。我知道，今天真的很充實。早上吃完早餐，我就開始處理事情。雖然有點累，可是心裡很踏實。這是我第一次寫日記，我想把這份認真，慢慢留下來。"
+
+checks = []
+def check(name, ok): checks.append((name, ok))
+
+check("O版無已知問題", analyze(O)["verdict"] in ("clean", "review")
+      and analyze(O)["max_risk"] < 0.5)
+check("原稿被標 needs_rewrite", analyze(ORIG)["verdict"] == "needs_rewrite")
+check("被拒平替被擋", analyze("我資道這四情")["verdict"] == "blocked_rejected")
+r = rewrite(ORIG)
+check("自動改寫套用固定搭配", "今晚" in r["rewritten"] and "今早" in r["rewritten"]
+      and "心裡很安穩" in r["rewritten"])
+check("語意改法交LLM不代改", any(h["word"] == "充實" for h in r["needs_llm"]))
+res = run_loop(ORIG, lambda t: "mock://a",
+               lambda a, t: {"verdict": "in_gradient", "flags": []})
+check("迴圈可完成", res["stop_reason"] == "in_gradient")
+cal = calibrate([{"cog_hz": 4340, "verdict": "too_retroflex"},
+                 {"cog_hz": 5280, "verdict": "acceptable"},
+                 {"cog_hz": 5633, "verdict": "too_flat"}])
+check("校正樣本不足會警告", cal["reliable"] is False)
+
+for name, ok in checks:
+    print(("✓" if ok else "✗"), name)
+sys.exit(0 if all(ok for _, ok in checks) else 1)

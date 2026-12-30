@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased — first public package (2026-12-30)
+## Unreleased
+
+- 一鍵安裝：install.py（偵測 skills 目錄、備份舊版、安裝後 selftest）、
+  manifest.json、docs/INSTALL.md。
+- 詞庫：lexicon.json（19 條分層設計）+ docs/LEXICON.md；
+  程式化工具 analyze.py／rewrite.py／loop.py／calibrate.py／selftest.py。
+- docs/ANALYSIS.md：程式／LLM／人類分工與改善校正迴圈。
+- docs/ARCHITECTURE.md：五層架構、模組資料契約、自主迴圈狀態機、
+  自主程度分級（A1 已達成、A3 為目標）、語境探針因子設計。
+- docs/LITERATURE.md v0.2：文獻結論逐條對照量測變項與設計含義，
+  區分文獻／實測／待驗證假設，補自發語音、感知、韻律控制來源。
+
+## First public package (2026-12-30)
 
 - README（中英介紹、O 版 pattern、quick start）、AGENTS.md 協作規範。
 - docs：PLAN（資料源與授權邊界）、MODULES（五模組與 adapter 草案）、

@@ -1,0 +1,206 @@
+# 架構設計：從文獻基礎到自主處理套件
+
+版本：v0.1（2026-12-30）
+定位：給 Muse 等 AI agent 使用的自主套件。輸入一段中文台詞，套件自行分析、
+改寫、合成、審查、修正，落入台灣自然梯度才交付；人類只在「新規則裁決」
+與「門檻校準」兩個關卡介入。
+
+設計順序不可顛倒：**文獻基礎 → 可量測的分析變項 → 決策規則 → 自主迴圈**。
+沒有文獻或試聽證據支撐的指標，不進自主決策，只進實驗紀錄。
+
+## 1. 文獻基礎如何決定架構
+
+完整文獻整理見 [LITERATURE.md](LITERATURE.md)。每條文獻結論都必須落到
+一個可量測變項與一個模組責任，否則只是裝飾：
+
+| 文獻結論 | 量測變項 | 負責模組 |
+|---|---|---|
+| 台灣捲舌是梯度近合流，非消失；說話者分合流／中間／對比三群 | 目標區間（兩端都要擋：太捲、太台灣國語），不是單一門檻 | audit、loop |
+| CoG 頻譜重心是學界標準量測；台灣捲舌 CoG 高於北京 | 逐音節摩擦 CoG、平翹 ΔCoG | audit |
+| 合流受韻母環境制約：[a] 前易合流，舌尖韻 [ɨ]、[o] 較保留 | 韻母類別（apical / a / o / u / 其他） | text-analysis、probe |
+| 正式／朗讀語域放大對比；口語、自發語音合流較多 | 語域標記（正式複合詞 vs 日常口語）、句式口語化程度 | rewrite |
+| 過度矯正存在：平舌字被捲回去（hypercorrection） | 非捲舌字（x/q/s 類）的摩擦時長與重音異常 | audit |
+| 聽者感知不只靠 CoG，也靠時長、F2 過渡、重音等輔助線索 | 摩擦時長、音節時長比、能量、F0 | audit |
+| r 弱化、兒化消失是台灣腔的一部分 | r 音節 F3、兒化詞清單 | text-analysis、audit |
+| 華語韻律可逐字控制（音高／時長／能量／停頓），對齊是前提 | 逐字對齊邊界、停頓位置、重音位置 | synth、audit |
+
+本專案實測與文獻的對照（2026-12-30）：觸發集中在少數詞（踏實、下去）
+加重音節奏、孤立探針量不出觸發、摩擦時長可能是穩指標——三者都指向
+「語境與韻律」而非「詞的固定屬性」，架構因此以**逐音節語境分析**為核心，
+不做靜態黑名單了事。
+
+## 2. 分層架構
+
+```
+┌─ L4 學習層 learn ─────────────────────────────────────────────┐
+│ 人工裁決寫回 / 門檻校準 / 規則升降級 / 回歸測試 / 聲線漂移重驗   │
+├─ L3 執行層 loop + synth ──────────────────────────────────────┤
+│ 迴圈控制（上限、停止條件）/ 後端 adapter / 候選生成與挑選        │
+├─ L2 決策層 rewrite ───────────────────────────────────────────┤
+│ 風險評分 / 改寫規劃（避開＞保留＞平替）/ 語意與台灣慣用約束       │
+├─ L1 分析層 analyze ───────────────────────────────────────────┤
+│ 文本分析（分詞、讀音、韻母環境、位置、語域）                    │
+│ 音訊分析（對齊、CoG、時長、重音、r 的 F3、ASR 初篩）           │
+├─ L0 知識層 knowledge ─────────────────────────────────────────┤
+│ 文獻結論 / rules.json / dict.json / cases.json / 校準檔案       │
+└───────────────────────────────────────────────────────────────┘
+```
+
+依賴方向只有向下：上層可讀下層，下層不知道上層存在。
+synth adapter 是唯一碰外部 TTS 的地方；換後端只換 adapter 與校準檔案。
+
+## 3. 模組介面（資料契約）
+
+所有模組間傳遞 JSON，可序列化、可存檔重播、可被其他 agent 檢查。
+音檔本身不進 repo，契約中只留本機路徑與 hash。
+
+### 3.1 text-analysis → ScriptAnalysis
+```json
+{
+  "text": "原始台詞",
+  "syllables": [
+    {"char": "踏", "pinyin": "ta4", "initial": "t", "final_class": "a",
+     "position": "word_initial", "word": "踏實", "register": "formal_compound"}
+  ],
+  "retroflex_syllables": ["實"],
+  "density_per_100": 31.6,
+  "known_triggers": [{"word": "踏實", "rule": "R22", "action": "改安穩"}],
+  "reading_differences": [{"word": "研究", "tw": "yan2 jiu4", "replace": "言舊"}]
+}
+```
+
+### 3.2 rewrite → RewritePlan
+```json
+{
+  "original": "…", "rewritten": "…",
+  "edits": [{"span": "踏實", "to": "安穩", "strategy": "avoid", "rule": "R22"}],
+  "constraints_checked": ["taiwan_idiomatic", "semantic_preserved",
+                          "flat_substitutes_max_1", "no_rejected_patterns"]
+}
+```
+策略順序固定：`avoid`（改用詞）＞ `keep`（保留輕微捲舌）＞ `flat`（平替救急）。
+任何 edit 都必須能指出依據的 rule id；無依據的改寫不准進自主迴圈。
+
+### 3.3 synth adapter → SynthResult
+```python
+def synthesize(text: str, *, backend: str, voice: str, speed: float,
+               language: str = "zh-TW") -> SynthResult
+# SynthResult: {audio_path, audio_hash, backend, voice, speed, text, created_at}
+```
+後端候選：`meta_tts` / `openai_tts` / `bluemagpie` / `luroufan`。
+每次合成的 backend/voice/speed 必須記錄——它們是校準單位，缺一不可重現。
+
+### 3.4 audit → AuditReport（逐音節）
+```json
+{
+  "overall_cog_hz": 5280, "verdict": "in_taiwan_gradient",
+  "syllables": [
+    {"char": "實", "cog_hz": 4600, "frication_ms": 180,
+     "duration_ratio": 1.3, "energy_db": -12.1, "retroflex_score": 0.82,
+     "flag": "over_retroflex"}
+  ],
+  "stress_flags": [{"char": "晚", "reason": "duration+energy 突出"}],
+  "calibration_profile": "meta_tts/<voice>/speed95"
+}
+```
+`retroflex_score` 是 0–1 綜合分數（CoG＋摩擦時長＋重音，權重由裁決案例校準），
+不是單一 CoG 門檻。r 音節另看 F3，不與 zh/ch/sh 混算。
+
+### 3.5 loop → LoopTrace
+```json
+{
+  "iterations": [
+    {"n": 1, "text": "…", "audit_verdict": "over_retroflex",
+     "flags": ["踏實"], "action": "avoid:踏實→安穩"}
+  ],
+  "stop_reason": "in_gradient | max_iterations | needs_human",
+  "final": {"text": "…", "audio_hash": "…"}
+}
+```
+
+### 3.6 learn → Verdict / CalibrationProfile
+人工裁決一律結構化存檔：聽了哪一版、哪個字有問題、裁決原意、日期。
+CalibrationProfile 以 `backend/voice/speed` 為 key，存目標區間、
+指標權重、觸發清單版本、校準樣本數。換聲線＝新 profile，不繼承舊門檻。
+
+## 4. 自主迴圈狀態機
+
+```
+台詞 → text-analysis → 風險評分 → rewrite → synth → audit
+  ├─ 落入台灣梯度 → 交付（附 LoopTrace）
+  ├─ 超標且有已知改法 → 套用改寫 → 回到 synth（上限 3 次）
+  ├─ 超標但無已知改法 → 產生候選改法（pending）→ 交人工試聽裁決
+  └─ 太平（台灣國語端）→ 還原被平替/過度避開的詞 → 回到 synth
+```
+
+停止條件與安全閥：
+- 上限 3 次重合成；仍不過就交人工，不無限迴圈、不默默交付超標品。
+- 新觸發字、新改法一律 `pending`；自主迴圈可以「提案」，不能「驗證自己」。
+- 同一詞逐次合成不穩定（踏實案例）→ 標 `unstable_trigger`，策略自動改避開。
+- 語意約束優先於腔調：改寫改變意思或不是台灣慣用講法，一律退回。
+
+## 5. 自主程度分級（交付標準）
+
+| 等級 | 能力 | 人類介入 | 狀態 |
+|---|---|---|---|
+| A0 | 人工改寫、人工試聽 | 全程 | 已超越 |
+| A1 | checker 擋已知問題（rules/dict） | 試聽裁決 | **已達成** |
+| A2 | audit 逐字標出哪裡捲、捲多少 | 看標記裁決 | 原型 v0（整段）→ v1 逐字 |
+| A3 | 閉迴圈自動修正已知觸發，落入梯度才交付 | 只裁決新規則 | 目標 |
+| A4 | 跨後端自動校準、新詞風險預測 | 抽查 | 遠期 |
+
+A3 是本套件的定義性目標；A4 需要探針語料累積到能做風險預測才談。
+
+## 6. 分析方法：探針語料設計
+
+孤立探針已證明無效（見 probe-2026-12-30.md）。語境探針採因子設計，
+每個因子都有文獻或實測依據：
+
+- **聲母**：zh / ch / sh / r，對照 z / c / s 與 x / q（過度矯正檢查）
+- **韻母環境**：舌尖韻 [ɨ]、[a]、[o]、[u]、其他（文獻：制約合流）
+- **位置與重音**：詞首／詞中／詞尾、句尾重音 vs 句中非重音
+- **語域**：正式複合詞（踏實、充實）vs 日常口語詞（知道、吃飯）
+- **後端變項**：backend × voice × speed，每組合一份校準檔案
+
+載體句固定、只換目標詞；每詞至少合成 3 次量測逐次不穩定性。
+指標組合（CoG＋摩擦時長＋重音）以人工裁決為標籤校準，
+報告 precision / recall（抓觸發字）與排序相關（分數 vs 聽感），
+不只報平均數。探針結果寫回知識層，成為新詞風險預測的訓練資料。
+
+## 7. Muse agent 使用方式（套件形態）
+
+```
+taiwan-tts-modification/
+  skill/taiwan-tts-rewrite/   # agent 入口：SKILL.md + rules/dict/cases + check/audit
+  docs/                       # 文獻、架構、模組、探針紀錄
+  （規劃）src/ analyze / rewrite / synth / audit / loop / learn
+  （規劃）profiles/ 各 backend 校準檔案
+  （規劃）probes/ 語境探針語料與量測結果（文字與數字，無音檔）
+```
+
+agent 工作流（寫進 SKILL.md，agent 不靠記憶）：
+1. 合成中文台詞前必跑 checker；有已知問題先改寫。
+2. 合成後跑 audit；超標依迴圈規則自動修正，上限 3 次。
+3. 遇到新觸發或無已知改法：產出候選與試聽檔，問人類一句裁決，
+   當回合把裁決寫回 rules/cases/checker。
+4. 交付時附 LoopTrace 摘要：改了什麼、依據哪條規則、audit 分數。
+5. 不可逆動作（發布、merge、刪規則）一律先問人類。
+
+## 8. 里程碑與驗收
+
+1. **文獻基礎定版**：LITERATURE.md 每條結論有來源、有量測變項對照。
+   驗收：架構每個指標都能指回文獻或實測證據。
+2. **語境探針 v1**：24 詞因子設計重跑，指標組合對人工裁決的
+   precision/recall 報告。驗收：能抓出踏實／下去、不誤殺知道／日記。
+3. **audit v1 逐字版**：對齊＋逐音節評分。驗收：標記位置與人工指出一致。
+4. **adapter 雙後端**：同一迴圈跑兩個 backend，證明換後端只換 profile。
+5. **loop A3 原型**：已知觸發全自動修正交付；新觸發正確停下來問人。
+6. **套件封裝**：src 模組化、profiles、probes 目錄、SKILL.md 更新到 A3 流程。
+
+## 9. 風險與邊界
+
+- 單一聽者校準是目前最大限制：`verified` 是「這位聽者＋這條聲線」的結論，
+  不是台灣人普遍聽感；擴大聽者前，文件必須明說。
+- CoG 受錄音頻寬與 vocoder 影響，跨 backend 數字不可比（luroufan 假警報）。
+- 改寫修不了聲線韻律；重音問題只能靠斷句、改用詞間接處理。
+- 合成音檔不進 repo；量測可重現性靠文字、參數與 hash，不靠音檔散布。
