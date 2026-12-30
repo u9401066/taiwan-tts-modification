@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Convergence analysis (57 conclusions, 12 conflicts) and P0 fixes:
+  lexicon/verdict consistency selftest, audit three-tier use and
+  stop condition, salience model in data contract, prosody split.
+
 - Research survey (projects, papers, web/corpus sources) and design
   adoption: heteronym/retroflex dual track, reading IR, prosody
   metrics (neutral tone, boundary), paired-comparison listening.

@@ -105,7 +105,7 @@
   },
   {
    "auto_apply": false,
-   "evidence": "改法依語境，需 LLM 語意判斷",
+   "evidence": "目前可接受（2026-12-30 全量探針試聽裁決）；delta -1373。舊 avoid 推論（R05）已被試聽裁決取代",
    "final_class": "en",
    "id": "LX009",
    "initial": "r/zh",
@@ -113,8 +113,9 @@
    "replacement": "用心",
    "rule": "R05",
    "status": "verified",
-   "strategy": "avoid",
-   "word": "認真"
+   "strategy": "keep",
+   "word": "認真",
+   "label": "acceptable_slight"
   },
   {
    "auto_apply": false,

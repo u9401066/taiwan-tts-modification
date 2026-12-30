@@ -2,7 +2,7 @@
 """安裝後自我驗證：O 版通過、原稿被擋、被拒 pattern 被擋、迴圈與校正可跑。
 用法: python3 selftest.py   （全過 exit 0，任一失敗 exit 1）
 """
-import sys
+import sys, json, pathlib
 from analyze import analyze
 from rewrite import rewrite
 from loop import run_loop
@@ -29,6 +29,21 @@ cal = calibrate([{"cog_hz": 4340, "verdict": "too_retroflex"},
                  {"cog_hz": 5280, "verdict": "acceptable"},
                  {"cog_hz": 5633, "verdict": "too_flat"}])
 check("校正樣本不足會警告", cal["reliable"] is False)
+
+# P0-1 資料一致性：詞庫標籤不得與試聽裁決矛盾（認真事件）
+_here = pathlib.Path(__file__).parent
+_lex = {e["word"]: e for e in json.loads((_here/"lexicon.json").read_text())["entries"]}
+_cases = json.loads((_here/"cases.json").read_text())
+_bad = []
+for v in _cases.get("probe_verdicts", []):
+    e = _lex.get(v["word"])
+    if not e: continue
+    if v["label"].startswith("acceptable") and e.get("strategy") == "avoid":
+        _bad.append(v["word"])
+    if v["label"].startswith("trigger") and e.get("strategy") == "keep" \
+       and v["label"] != "trigger_contextual":
+        _bad.append(v["word"])
+check("詞庫與試聽裁決一致", not _bad)
 
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)
