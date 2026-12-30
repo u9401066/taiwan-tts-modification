@@ -1,0 +1,8 @@
+# 合成音檔不進 repo（條款出處未明）；證據只留台詞與裁決
+*.mp3
+*.wav
+*.ogg
+*.m4a
+__pycache__/
+.env
+.DS_Store

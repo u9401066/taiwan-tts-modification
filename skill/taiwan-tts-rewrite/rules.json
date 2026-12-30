@@ -1,0 +1,301 @@
+{
+ "principle": "台灣感靠台灣用詞句式與降低捲舌詞密度，不靠逐字平舌化；全平=台灣國語刻板印象",
+ "rules": [
+  {
+   "action": "今早",
+   "evidence": "2026-12-30 使用者試聽",
+   "id": "R01",
+   "reason": "上 shang4 無乾淨平舌替換，桑聲調錯",
+   "status": "verified",
+   "trigger": "早上",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "今晚",
+   "evidence": "2026-12-30 使用者試聽",
+   "id": "R02",
+   "reason": "同 R01",
+   "status": "verified",
+   "trigger": "晚上",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "從早忙到晚／忙了一整天",
+   "evidence": "2026-12-30 使用者試聽，指出台灣不太會用滿滿的",
+   "id": "R03",
+   "reason": "書面複合詞硬平舌化怪；過得很滿、滿滿的都不是台灣慣用講法",
+   "status": "verified",
+   "trigger": "充實",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "保留心裡很踏實原詞",
+   "evidence": "2026-12-30 使用者試聽 J",
+   "id": "R04",
+   "reason": "心裡很穩台灣不會這樣用；踏實是慣用講法，保留輕微捲舌",
+   "status": "superseded",
+   "trigger": "踏實",
+   "type": "reword_avoid",
+   "superseded_by": "R22"
+  },
+  {
+   "action": "用心",
+   "evidence": "2026-12-30 推論同 R03，H版其他可以",
+   "id": "R05",
+   "reason": "書面複合詞不硬平",
+   "status": "verified",
+   "trigger": "認真",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "一路忙下去",
+   "evidence": "2026-12-30 使用者試聽 F/H/J",
+   "id": "R06",
+   "reason": "四情怪；忙東忙西太捲、忙起來了也捲",
+   "status": "superseded",
+   "trigger": "事情",
+   "type": "reword_avoid",
+   "superseded_by": "R21"
+  },
+  {
+   "action": "不過",
+   "evidence": "2026-12-30 使用者試聽 G",
+   "id": "R07",
+   "reason": "可四有台灣國語感",
+   "status": "verified",
+   "trigger": "可是",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "不過／但",
+   "evidence": "2026-12-30 E版太台灣國語後推論",
+   "id": "R08",
+   "reason": "雖藍屬平舌標記，避免",
+   "status": "pending",
+   "trigger": "雖然",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "今天／今晚，或三十號",
+   "evidence": "2026-12-30 使用者試聽 D",
+   "id": "R09",
+   "reason": "十、二都是捲舌，擠在句首整體太捲",
+   "status": "verified",
+   "trigger": "日期數字朗讀（十二月三十號）",
+   "type": "reword_avoid"
+  },
+  {
+   "action": "不用；保留日記原字",
+   "evidence": "2026-12-30 使用者試聽 A/B",
+   "id": "R10",
+   "reason": "日是短促舌尖韻，利 i 韻太長太亮",
+   "status": "rejected",
+   "trigger": "利記／日→利",
+   "type": "rejected_substitution"
+  },
+  {
+   "action": "不用；改今早／今晚",
+   "evidence": "2026-12-30 使用者試聽 B",
+   "id": "R11",
+   "reason": "桑 sang1 聲調錯，喪多音不穩",
+   "status": "rejected",
+   "trigger": "早桑／晚桑／上→桑",
+   "type": "rejected_substitution"
+  },
+  {
+   "action": "不用；改一整天都滿滿的",
+   "evidence": "2026-12-30 使用者試聽 C",
+   "id": "R12",
+   "reason": "書面詞硬平怪",
+   "status": "superseded",
+   "trigger": "聰辭／充實→聰辭",
+   "type": "rejected_substitution",
+   "superseded_by": "R03"
+  },
+  {
+   "action": "不用；改忙起來了",
+   "evidence": "2026-12-30 使用者試聽 F",
+   "id": "R13",
+   "reason": "使用者說怪",
+   "status": "superseded",
+   "trigger": "四情／事情→四情",
+   "type": "rejected_substitution",
+   "superseded_by": "R21"
+  },
+  {
+   "action": "不用；改不過",
+   "evidence": "2026-12-30 使用者試聽 G",
+   "id": "R14",
+   "reason": "有台灣國語感",
+   "status": "rejected",
+   "trigger": "可四／可是→可四",
+   "type": "rejected_substitution"
+  },
+  {
+   "action": "不用疊；實詞保留原字",
+   "evidence": "2026-12-30 使用者試聽 E",
+   "id": "R15",
+   "reason": "標記疊在一起=台灣國語刻板印象",
+   "status": "rejected",
+   "trigger": "資道、疵、開死、字記、自（疊用）",
+   "type": "rejected_substitution"
+  },
+  {
+   "action": "從早忙到晚",
+   "evidence": "2026-12-30 使用者指出",
+   "id": "R16",
+   "reason": "不是台灣慣用講法；避開用詞本身須台灣慣用",
+   "status": "rejected",
+   "trigger": "過得很滿／滿滿的",
+   "type": "rejected_wording"
+  },
+  {
+   "action": "一路忙下去",
+   "evidence": "2026-12-30 使用者試聽 H",
+   "id": "R17",
+   "reason": "使用者說太捲／就開始捲",
+   "status": "rejected",
+   "trigger": "忙東忙西／忙起來了",
+   "type": "rejected_wording"
+  },
+  {
+   "action": "實詞保留輕微捲舌（知道、吃、開始、這樣、日記可留），靠刪減捲舌詞與台灣句式降密度；不要逐字平",
+   "evidence": "2026-12-30 A-I 試聽序列",
+   "id": "R18",
+   "reason": "原版太捲、全平太台灣國語，中間密度 H/I 使用者說其他可以",
+   "status": "verified",
+   "trigger": "整段捲舌詞密度",
+   "type": "density"
+  },
+  {
+   "action": "聲母、韻母核、聲調三者吻合才可試；找不到就改用詞避開",
+   "evidence": "2026-12-30 使用者試聽",
+   "id": "R19",
+   "reason": "利/桑失敗教訓",
+   "status": "verified",
+   "trigger": "任何同音字替換",
+   "type": "phonetic_match"
+  },
+  {
+   "id": "R20",
+   "type": "rejected_wording",
+   "trigger": "心裡很穩",
+   "action": "心裡很踏實",
+   "reason": "台灣不會這樣用",
+   "evidence": "2026-12-30 使用者試聽 J",
+   "status": "rejected"
+  },
+  {
+   "id": "R21",
+   "type": "tts_trigger_avoid",
+   "trigger": "下去（一路忙下去）",
+   "action": "改忙個不停",
+   "reason": "K版使用者指出只有下去有捲舌待改、其他都可以；TTS唸此詞自動帶捲舌感",
+   "evidence": "2026-12-30 K版試聽原話",
+   "status": "verified"
+  },
+  {
+   "id": "R22",
+   "type": "unstable_trigger",
+   "trigger": "踏實",
+   "action": "改心裡很安穩",
+   "reason": "K版踏實可接受、N版同字捲舌，TTS逐次合成不穩定；避開比賭運氣可靠",
+   "evidence": "2026-12-30 N版試聽",
+   "status": "verified"
+  }
+ ],
+ "updated": "2026-12-30",
+ "version": "1.0.0",
+ "policy": {
+  "order": [
+   "1避開改用詞",
+   "2保留原字輕微捲舌",
+   "3平替救急"
+  ],
+  "avoid_first": "有台灣慣用講法可避開的捲舌詞，一律改用詞，不平替",
+  "keep_mild": "實詞與慣用語保留原字（知道、吃、這樣、日記），靠密度控制；踏實逐次合成不穩定，改安穩（R22）",
+  "flat_substitute_only_when": "專有名詞、數字、術語、避不開且保留太捲時；每句最多1個、禁止疊用、須試聽驗證",
+  "evidence": "平替疊用=E版太台灣國語；四情/可四/聰辭/利記/早桑皆被拒",
+  "status": "verified_O版定案2026-12-30"
+ },
+ "flat_substitutes": [
+  {
+   "word": "是",
+   "flat": "四",
+   "status": "rejected",
+   "note": "可是→可四被拒"
+  },
+  {
+   "word": "事",
+   "flat": "四",
+   "status": "rejected",
+   "note": "事情→四情被拒"
+  },
+  {
+   "word": "充實",
+   "flat": "聰辭",
+   "status": "rejected"
+  },
+  {
+   "word": "日",
+   "flat": "利",
+   "status": "rejected",
+   "note": "韻母不合"
+  },
+  {
+   "word": "上",
+   "flat": "桑",
+   "status": "rejected",
+   "note": "聲調不合"
+  },
+  {
+   "word": "知道",
+   "flat": "資道",
+   "status": "rejected_stack",
+   "note": "疊用台灣國語，單用未驗證"
+  },
+  {
+   "word": "吃",
+   "flat": "疵",
+   "status": "rejected_stack"
+  },
+  {
+   "word": "開始",
+   "flat": "開死",
+   "status": "rejected_stack"
+  },
+  {
+   "word": "日記",
+   "flat": "字記",
+   "status": "rejected_stack"
+  },
+  {
+   "word": "這",
+   "flat": "自",
+   "status": "rejected_stack"
+  },
+  {
+   "word": "真的",
+   "flat": "增的",
+   "status": "pending"
+  },
+  {
+   "word": "時間",
+   "flat": "辭間",
+   "status": "pending"
+  },
+  {
+   "word": "十",
+   "flat": "詞",
+   "status": "pending",
+   "note": "數字避不開時救急"
+  },
+  {
+   "word": "處理",
+   "flat": "促理",
+   "status": "pending"
+  }
+ ],
+ "insight": "2026-12-30使用者聽字正腔圓版：其實只有踏實捲舌，其他是晚的重音強調，沒有想像中多北京腔。Meta大陸腔集中在少數觸發字+重音節奏，非全面捲舌；改寫範圍可縮小，audit應聚焦觸發字與重音位置。",
+ "backend_calibration": "目前 verified 規則以單一 Meta TTS 聲線、單一聽者校準；換 backend/聲線須重驗，門檻不得直接套用"
+}

@@ -1,0 +1,35 @@
+{
+ "事情": {
+  "note": "四情試聽被拒，不平舌化；改用詞避開（依語境，如忙個不停），見 rules R06/R21",
+  "reading": "shi4 qing2",
+  "replace": "事情",
+  "status": "rejected"
+ },
+ "可是": {
+  "replace": "可是",
+  "reading": "ke3 shi4",
+  "status": "rejected",
+  "note": "可四試聽被拒（台灣國語感），不平舌化；改用不過避開，見 rules R07"
+ },
+ "垃圾": {
+  "reading": "le4 se4",
+  "replace": "勒色",
+  "status": "pending"
+ },
+ "星期": {
+  "reading": "xing1 qi2",
+  "replace": "星奇",
+  "status": "pending"
+ },
+ "研究": {
+  "reading": "yan2 jiu4",
+  "replace": "言舊",
+  "status": "pending"
+ },
+ "這是": {
+  "replace": "這是",
+  "reading": "zhe4 shi4",
+  "status": "pending",
+  "note": "這四與可四同型，先不用，改刪這是或保留原字"
+ }
+}
