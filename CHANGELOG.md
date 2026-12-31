@@ -1,6 +1,35 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 (2026-12-31)
+
+- 試聽新 pattern 入庫（lexicon LX034–LX036，pending）：吹熄（吹為
+  ㄔ 聲母原字表漏抓）、城外（ㄞ 韻尾捲化加捲尾）、脖子（子尾
+  台灣輕聲 ㄗ˙、引擎唸本調 ㄗˋ，輕聲差異雙向）。
+
+- 文獻驗證整理（docs/LITERATURE.md 第 5 節）：2026-12-31 深度研究
+  廣收，八條假設 verdict 表（H1/H5/H7 支持、其餘部分支持/修正），
+  標來源與證據強度（index/verified live、自報數字不可跨系統比）。
+  目標調整：H1 人設語域選擇、H3 優先序注音＞改寫＞平替、H4 改述
+  可修性、H5 輕聲詞項清單化、H6 降速須盲聽 A/B、H8 verified 鍵
+  定義（引擎+版本+voice+標註方式+脈絡模板）。值得做的實驗前五
+  列入 AGENTS.md 待辦。
+
+- 異讀差異詞庫表格（docs/HETERONYM-TABLE.md＋docs/heteronym-table.csv，
+  142 條）：萌典 dict-revised（CC BY-ND，本機萃取）× CC-CEDICT
+  （CC BY-SA，本機萃取）兩表對齊 62,067 詞、異讀 3,807，
+  篩高頻多字詞 132 條＋已入庫 5 條＋輕聲補列 5 條，全 pending
+  待 XAB 試聽（東西 verified 除外）。查證修正：比較兩岸同讀，
+  移出異讀候選。詞頻為本機小說語料子集統計，限制見表格文件。
+
+- analyze/check 捲舌聲母字表系統化產生（tools/gen_retro_table.py）：
+  來源 Unicode Unihan Database（Unicode License）kMandarin 聲母
+  zh/ch/sh/r＋ㄦ 韻 er、具 kBigFive 編碼，只萃取字表不提交原文。
+  RETRO 2,047 字（舊手寫表約 90 字，漏吹/燭/燒等，誤含踏/雖）；
+  APICAL 342、R_INITIAL 240、NASAL_FINAL 380 同源產生。check.py
+  改 import analyze.RETRO 單一權威。限制：kMandarin 單一最常用
+  讀音，多音字次要捲舌讀音不收，兩岸差異字詞庫裁決優先。
+  小說段落重掃密度 9.9→15.1/100 字、句尾捲舌 11→17 處。
+  selftest 34 項。
 
 ## 0.4.0 (2026-12-31)
 

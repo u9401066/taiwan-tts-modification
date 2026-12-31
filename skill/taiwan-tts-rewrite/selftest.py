@@ -172,6 +172,13 @@ _med = analyze("這件事我明天再處理，好嗎？")
 check("句中事不誤報句尾",
       not any(c["char"] == "事" for c in _med["clause_final_retroflex"]))
 
+# 2026-12-31 捲舌字表系統化（Unihan）：吹熄句燭/燒/吹被抓，熄/蠟非捲舌不誤抓
+_cx = analyze("蠟燭剛好燒到那條線，你就吹熄了。")
+check("吹熄句捲舌字被抓",
+      all(c in _cx["retroflex_chars"] for c in "燭燒吹")
+      and not any(c in _cx["retroflex_chars"] for c in "熄蠟")
+      and _cx["density_per_100"] > 0)
+
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)
 sys.exit(0 if all(ok for _, ok in checks) else 1)

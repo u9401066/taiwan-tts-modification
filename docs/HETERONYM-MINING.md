@@ -88,9 +88,11 @@ python3 tools/mine_heteronyms.py --self-check
 統計：aligned=6、same=2、diff=4、skipped_in_lexicon=1、
 with_homophone=1，皆符合預期。
 
-**未實跑真辭典**：本機尚無教育部辭典/pypinyin 資料，
-依藍圖由使用者本機下載後執行；驗收標準為候選前 50 高頻詞
-人工抽查讀音正確率（BLUEPRINT §3.5），抽查前不得宣稱候選品質。
+**已實跑（2026-12-31）**：萌典 dict-revised（CC BY-ND）×
+CC-CEDICT（CC BY-SA）本機萃取對齊 62,067 詞、異讀 3,807，
+篩選成 docs/HETERONYM-TABLE.md（142 條，全 pending）。
+驗收標準仍為候選前 50 高頻詞人工抽查讀音正確率
+（BLUEPRINT §3.5），抽查前不得宣稱候選品質。
 已知限制：注音無空白切分靠聲調符號/聲母起點貪婪切分，
 一聲連寫（如 ㄧㄢㄐㄧㄡ 無聲調符號）可能切錯——
 輸入建議音節間加空白；多音詞任一讀相同即排除，

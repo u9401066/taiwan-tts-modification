@@ -667,6 +667,61 @@
    "strategy": "watch",
    "track": "retroflex",
    "word": "這件事"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 用戶試聽驗收版指出吹熄了未被抓到：吹為ㄔ聲母但不在 analyze 捲舌字元表，該段未降速（95）；audit 段30排名4/34 flag 含吹/燭/燒。改法候選吹滅/弄熄或該段降速，待A/B",
+   "id": "LX034",
+   "label": "watch_prosody",
+   "reading_source": "listening_verdict",
+   "replacement": null,
+   "source": {
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "pending",
+   "strategy": "watch",
+   "track": "retroflex",
+   "word": "吹熄"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 用戶試聽 v3 指出外會有ㄞ加ㄦ的捲音（ㄞ韻尾被加上捲尾）；外為ㄨ聲母非捲舌，屬韻尾捲化，與句尾事捲尾同類。改法候選該段降速或改用詞，待A/B",
+   "id": "LX035",
+   "label": "watch_prosody",
+   "reading_source": "listening_verdict",
+   "replacement": null,
+   "source": {
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "pending",
+   "strategy": "watch",
+   "track": "retroflex",
+   "word": "城外"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 用戶試聽指出脖子的子引擎唸ㄗˋ本調，台灣唸ㄗ˙輕聲；子尾輕聲類（脖子/桌子/椅子等）引擎易唸本調露餡。改法候選同音輕聲字或改用詞，待A/B",
+   "id": "LX036",
+   "label": "watch_prosody",
+   "reading_source": "listening_verdict",
+   "replacement": null,
+   "source": {
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "pending",
+   "strategy": "watch",
+   "track": "heteronym",
+   "word": "脖子",
+   "zhuyin_target": "ㄅㄛˊ ㄗ˙"
   }
  ],
  "rejected_patterns": [
