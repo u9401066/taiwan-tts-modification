@@ -73,8 +73,8 @@ check("check 認真事情不誤標",
       check_report("他工作很認真，事情處理得很好。")["ok"])
 check("check 異讀verified被標pending只警示",
       not check_report("星期三垃圾車來了。")["ok"]
-      and check_report("他露出一個鼻子。")["ok"]
-      and bool(check_report("他露出一個鼻子。")["heteronym_warnings"]))
+      and check_report("他站在廣場上。")["ok"]
+      and bool(check_report("他站在廣場上。")["heteronym_warnings"]))
 check("check 老師與被拒被標",
       not check_report("老師今天教我們畫畫。")["ok"]
       and not check_report("我資道這四情")["ok"])
@@ -183,13 +183,13 @@ check("吹熄句捲舌字被抓",
       and not any(c in _cx["retroflex_chars"] for c in "熄蠟")
       and _cx["density_per_100"] > 0)
 
-# v0.5.0 異讀表：露出命中（pending 只標記）；csv 缺失時 skip 不 fail
+# v0.5.3 異讀表：露出命中（XAB第二批 verified keep，只標記）；csv 缺失時 skip 不 fail
 _het2 = analyze("他露出了笑容。")
 if _het2["heteronym_table_loaded"]:
-    check("異讀表露出命中pending只標記",
-          any(h["word"] == "露出" and h["status"] == "pending"
+    check("異讀表露出命中verified只標記",
+          any(h["word"] == "露出" and h["status"] == "verified"
               and h["reading_tw_zhuyin"] == "ㄌㄡˋ ㄔㄨ"
-              and h["action"] == "mark_only" and h["needs_listening"]
+              and h["action"] == "mark_only" and not h["needs_listening"]
               for h in _het2["heteronym_hits"]))
 else:
     print("（skip 異讀表露出命中：heteronym-table.csv 未找到）")
@@ -235,8 +235,16 @@ check("XAB首批裁決寫回",
       _lex["垃圾"]["status"] == "verified" and _lex["星期"]["status"] == "verified"
       and _lex["研究"]["strategy"] == "keep" and _lex["雖然"]["strategy"] == "keep"
       and "言舊" in json.loads((_here/"lexicon.json").read_text())["rejected_patterns"]
-      and len(_cases.get("xab_verdicts", [])) == 7
+      and len(_cases.get("xab_verdicts", [])) == 14
       and all(v.get("protocol") == "xab" and v.get("listener") for v in _cases["xab_verdicts"]))
+
+# XAB 第二批裁決一致性（2026-12-31）
+check("XAB第二批裁決寫回",
+      _lex["蝸牛"]["strategy"] == "keep" and _lex["傍晚"]["replacement"] == "黃昏"
+      and _lex["那裡"]["strategy"] == "keep" and _lex["露出"]["strategy"] == "keep"
+      and _lex["明天"]["status"] == "verified" and _lex["繞"]["status"] == "verified"
+      and _lex["希爾薇"]["status"] == "verified" and _lex["這件事"]["status"] == "verified"
+      and "瓜牛" in json.loads((_here/"lexicon.json").read_text())["rejected_patterns"])
 
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)

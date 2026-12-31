@@ -575,22 +575,22 @@
   },
   {
    "auto_apply": false,
-   "evidence": "明稍微帶一點中國口音（2026-12-30 試聽觀察，非捲舌聲母，屬韻律/元音層），待專門探針",
+   "evidence": "明稍微帶一點中國口音（2026-12-30 試聽觀察，非捲舌聲母，屬韻律/元音層），待專門探針; 2026-12-31 XAB第二批合併載體：原版（xab2-10，明天+繞）獲👍台灣腔，改詞版（隔天+改走）未讚；原字保留（合併載體caveat）",
    "final_class": "ian",
    "initial": "m",
-   "label": "watch_prosody",
-   "reading_source": "dictionary",
+   "label": "acceptable_slight",
+   "reading_source": "listening_verdict",
    "register": "daily",
    "replacement": null,
    "source": {
-    "annotation_method": "informal_audition",
-    "context_template": "unspecified",
-    "date": "2026-12-30",
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_combined",
+    "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
     "voice": "meta-voice-a"
    },
-   "status": "pending",
+   "status": "verified",
    "strategy": "keep",
    "track": "retroflex",
    "word": "明天"
@@ -659,40 +659,40 @@
   },
   {
    "auto_apply": false,
-   "evidence": "2026-12-31 用戶試聽小說段落指出繞、爾是原始音色容易很重捲舌的字（ㄖ聲母 r音類）；繞過去改法候選改走/避開，待A/B",
+   "evidence": "2026-12-31 用戶試聽小說段落指出繞、爾是原始音色容易很重捲舌的字（ㄖ聲母 r音類）；繞過去改法候選改走/避開，待A/B; 2026-12-31 XAB第二批合併載體：原版（xab2-10）獲👍，改走版未讚；此載體句繞原字可接受保留（合併載體caveat，小說語境證據並存）",
    "id": "LX030",
-   "label": "watch_prosody",
+   "label": "acceptable_slight",
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
-    "annotation_method": "informal_audition",
-    "context_template": "novel_passage",
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_combined",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
     "voice": "meta-voice-a"
    },
-   "status": "pending",
-   "strategy": "watch",
+   "status": "verified",
+   "strategy": "keep",
    "track": "retroflex",
    "word": "繞"
   },
   {
    "auto_apply": false,
-   "evidence": "2026-12-31 用戶指出爾是原始音色容易很重捲舌的字；希爾薇為專名不可避開，保留監看，局部語速/斷句為候選手段",
+   "evidence": "2026-12-31 用戶指出爾是原始音色容易很重捲舌的字；希爾薇為專名不可避開，保留監看，局部語速/斷句為候選手段; 2026-12-31 XAB第二批：降速88版（xab2-14）獲👍，原速93未讚；專名保留+該段降速88為verified處理",
    "id": "LX031",
    "label": "watch_prosody",
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
-    "annotation_method": "informal_audition",
-    "context_template": "unspecified",
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_combined",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
     "voice": "meta-voice-a"
    },
-   "status": "pending",
+   "status": "verified",
    "strategy": "watch",
    "track": "retroflex",
    "word": "希爾薇"
@@ -719,20 +719,20 @@
   },
   {
    "auto_apply": false,
-   "evidence": "2026-12-31 用戶試聽指出事放在句尾，原始語音很容易自己加上捲尾音（近而的尾巴）；句尾捲舌字加邊界拉長放大捲感。改法候選讓事不落句尾（這件事的後續/這件東西），待A/B；2026-12-31 用戶確認局部降速版（82）的事沒有拉長加捲尾音，降速可消除句尾捲尾",
+   "evidence": "2026-12-31 用戶試聽指出事放在句尾，原始語音很容易自己加上捲尾音（近而的尾巴）；句尾捲舌字加邊界拉長放大捲感。改法候選讓事不落句尾（這件事的後續/這件東西），待A/B；2026-12-31 用戶確認局部降速版（82）的事沒有拉長加捲尾音，降速可消除句尾捲尾; 2026-12-31 XAB第二批：降速88版（xab2-14，句尾事）獲👍，原速93未讚；句尾降速消除捲尾verified",
    "id": "LX033",
    "label": "watch_prosody",
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
-    "annotation_method": "informal_audition",
-    "context_template": "unspecified",
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_combined",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
     "voice": "meta-voice-a"
    },
-   "status": "pending",
+   "status": "verified",
    "strategy": "watch",
    "track": "retroflex",
    "word": "這件事"
@@ -800,6 +800,90 @@
    "track": "heteronym",
    "word": "脖子",
    "zhuyin_target": "ㄅㄛˊ ㄗ˙"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 XAB第二批：原字版（xab2-02）獲👍台灣腔，同音替換瓜牛版未讚標rejected；引擎原字讀音可接受保留",
+   "id": "LX037",
+   "label": "acceptable_slight",
+   "reading_source": "listening_verdict",
+   "rejected_replacement": "瓜牛",
+   "replacement": null,
+   "source": {
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_short",
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "verified",
+   "strategy": "keep",
+   "track": "heteronym",
+   "word": "蝸牛",
+   "zhuyin_target": "ㄍㄨㄚ ㄋㄧㄡˊ"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 XAB第二批：改詞黃昏版（xab2-05）獲👍，原字傍晚版未讚；改法黃昏升verified，auto_apply false",
+   "id": "LX038",
+   "reading_source": "listening_verdict",
+   "replacement": "黃昏",
+   "source": {
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_short",
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "verified",
+   "strategy": "avoid",
+   "track": "heteronym",
+   "word": "傍晚",
+   "zhuyin_target": "ㄅㄤ ㄨㄢˇ"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 XAB第二批：改詞那個地方版（xab2-08）與原字版（xab2-09）皆👍，兩版皆可保留原字",
+   "id": "LX039",
+   "label": "acceptable_slight",
+   "reading_source": "listening_verdict",
+   "replacement": null,
+   "source": {
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_short",
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "verified",
+   "strategy": "keep",
+   "track": "heteronym",
+   "word": "那裡",
+   "zhuyin_target": "ㄋㄚˇ ㄌㄧˇ"
+  },
+  {
+   "auto_apply": false,
+   "evidence": "2026-12-31 XAB第二批：原字版（xab2-13）獲👍，改詞探出版未讚；引擎露讀音可接受保留",
+   "id": "LX040",
+   "label": "acceptable_slight",
+   "reading_source": "listening_verdict",
+   "replacement": null,
+   "source": {
+    "annotation_method": "xab",
+    "context_template": "xab_carrier_short",
+    "date": "2026-12-31",
+    "engine": "meta_tts",
+    "version": "unversioned-profile-2026-12-30",
+    "voice": "meta-voice-a"
+   },
+   "status": "verified",
+   "strategy": "keep",
+   "track": "heteronym",
+   "word": "露出",
+   "zhuyin_target": "ㄌㄡˋ ㄔㄨ"
   }
  ],
  "rejected_patterns": [
@@ -816,7 +900,8 @@
   "雖藍",
   "踏辭",
   "愣增",
-  "言舊"
+  "言舊",
+  "瓜牛"
  ],
  "rejected_wording": [
   "過得很滿",

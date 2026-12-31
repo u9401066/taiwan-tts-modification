@@ -4,10 +4,10 @@ word,reading_tw_zhuyin,reading_cn_zhuyin,reading_cn_pinyin,diff_type,light_tone_
 星期,ㄒㄧㄥ ㄑㄧˊ,ㄒㄧㄥ ㄑㄧ,xing1 qi1,聲調,,星奇,202,verified,lexicon LX015；期 TW 二聲 CN 一聲；2026-12-31 XAB首批替換版👍升verified
 東西,ㄉㄨㄥ ㄒㄧ,ㄉㄨㄥ ˙ㄒㄧ,dong1 xi5,輕聲,tw_full_cn_light,東希,1955,verified,lexicon LX027；TW 本調非輕聲，2026-12-31 試聽定案
 比較,ㄅㄧˇ ㄐㄧㄠˋ,ㄅㄧˇ ㄐㄧㄠˋ,bi3 jiao4,無差異,,—,989,same,查證兩岸同讀，移出異讀候選（原種子假設不成立）
-那裡,ㄋㄚˇ ㄌㄧˇ,ㄋㄚˋ ˙ㄌㄧ,na4 li5,聲調+輕聲,tw_full_cn_light,—,1769,pending,無乾淨同音替換，改用詞避開或標註
-傍晚,ㄅㄤ ㄨㄢˇ,ㄅㄤˋ ㄨㄢˇ,bang4 wan3,聲調,,—,467,pending,無乾淨同音替換，改用詞避開或標註
+那裡,ㄋㄚˇ ㄌㄧˇ,ㄋㄚˋ ˙ㄌㄧ,na4 li5,聲調+輕聲,tw_full_cn_light,—,1769,verified,XAB第二批兩版皆可keep
+傍晚,ㄅㄤ ㄨㄢˇ,ㄅㄤˋ ㄨㄢˇ,bang4 wan3,聲調,,—,467,verified,XAB第二批改詞黃昏勝
 磨坊,ㄇㄛˋ ㄈㄤ,ㄇㄛˋ ㄈㄤˊ,mo4 fang2,聲調,,—,298,pending,無乾淨同音替換，改用詞避開或標註
-露出,ㄌㄡˋ ㄔㄨ,ㄌㄨˋ ㄔㄨ,lu4 chu1,韻母,,—,265,pending,無乾淨同音替換，改用詞避開或標註
+露出,ㄌㄡˋ ㄔㄨ,ㄌㄨˋ ㄔㄨ,lu4 chu1,韻母,,—,265,verified,XAB第二批原字勝keep
 礦場,ㄎㄨㄤˋ ㄔㄤˊ,ㄎㄨㄤˋ ㄔㄤˇ,kuang4 chang3,聲調,,—,255,pending,無乾淨同音替換，改用詞避開或標註
 一模一樣,ㄧ ㄇㄛˊ ㄧ ㄧㄤˋ,ㄧ ㄇㄨˊ ㄧ ㄧㄤˋ,yi1 mu2 yi1 yang4,韻母,,—,207,pending,無乾淨同音替換，改用詞避開或標註
 廣場,ㄍㄨㄤˇ ㄔㄤˊ,ㄍㄨㄤˇ ㄔㄤˇ,guang3 chang3,聲調,,—,177,pending,無乾淨同音替換，改用詞避開或標註
@@ -15,7 +15,7 @@ word,reading_tw_zhuyin,reading_cn_zhuyin,reading_cn_pinyin,diff_type,light_tone_
 牧場,ㄇㄨˋ ㄔㄤˊ,ㄇㄨˋ ㄔㄤˇ,mu4 chang3,聲調,,—,141,pending,無乾淨同音替換，改用詞避開或標註
 日期,ㄖˋ ㄑㄧˊ,ㄖˋ ㄑㄧ,ri4 qi1,聲調,,—,116,pending,無乾淨同音替換，改用詞避開或標註
 危險,ㄨㄟˊ ㄒㄧㄢˇ,ㄨㄟ ㄒㄧㄢˇ,wei1 xian3,聲調,,—,105,pending,無乾淨同音替換，改用詞避開或標註
-蝸牛,ㄍㄨㄚ ㄋㄧㄡˊ,ㄨㄛ ㄋㄧㄡˊ,wo1 niu2,聲母+韻母,,—,96,pending,無乾淨同音替換，改用詞避開或標註
+蝸牛,ㄍㄨㄚ ㄋㄧㄡˊ,ㄨㄛ ㄋㄧㄡˊ,wo1 niu2,聲母+韻母,,—,96,verified,XAB第二批原字勝，瓜牛rejected
 抹布,ㄇㄛˇ ㄅㄨˋ,ㄇㄚ ㄅㄨˋ,ma1 bu4,韻母+聲調,,—,83,pending,無乾淨同音替換，改用詞避開或標註
 乳酪,ㄖㄨˇ ㄌㄨㄛˋ,ㄖㄨˇ ㄌㄠˋ,ru3 lao4,韻母,,—,80,pending,無乾淨同音替換，改用詞避開或標註
 痕跡,ㄏㄣˊ ㄐㄧ,ㄏㄣˊ ㄐㄧˋ,hen2 ji4,聲調,,—,74,pending,無乾淨同音替換，改用詞避開或標註

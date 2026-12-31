@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.3 (2026-12-31)
+
+- XAB 第二批試聽裁決寫回（👍＝台灣腔，盲聽解盲）：蝸牛原字勝
+  （瓜牛 rejected）、傍晚改詞黃昏勝、那裡兩版皆可 keep、露出原字勝；
+  明天/繞原版勝 keep（合併載體 caveat）；希爾薇/句尾這件事降速 88
+  版勝，降速處理 verified；場/期族未作答 pending 保留。
+  lexicon 新增 LX037–LX040，verified 32→40、pending 4→0；
+  異讀表四詞同步 verified。cases xab_verdicts 新增 7 條。
+  selftest 42 項全過（repo 與安裝版）。
+
 ## 0.5.2 (2026-12-31)
 
 - 冷啟動驗收卡點修正：SKILL/INSTALL 加合成介面範例模板

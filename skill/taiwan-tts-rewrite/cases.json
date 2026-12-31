@@ -365,6 +365,161 @@
    "verdict": "場/期族xab-15未作答，pending保留",
    "voice_profile": "meta-voice-a",
    "word": "市場/廣場/日期/星期天"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "蝸"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "下雨過後，牆邊慢慢爬著一隻蝸牛。",
+   "verdict": "原字版xab2-02👍台灣腔，替換瓜牛版xab2-03未讚，瓜牛rejected",
+   "voice_profile": "meta-voice-a",
+   "word": "蝸牛"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "a_better",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "傍"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "傍晚的時候，我們一起去河邊散步。",
+   "verdict": "改詞黃昏版xab2-05👍，原字版xab2-06未讚",
+   "voice_profile": "meta-voice-a",
+   "word": "傍晚"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "both_acceptable",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "那",
+    "裡"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "他站在那裡等我們，已經等了很久了。",
+   "verdict": "改詞版xab2-08與原字版xab2-09皆👍兩版皆可",
+   "voice_profile": "meta-voice-a",
+   "word": "那裡"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "明",
+    "繞"
+   ],
+   "exposed_type": "prosody",
+   "label": "acceptable_slight",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "明天我們繞過那座橋，就能到對岸了。",
+   "verdict": "原版xab2-10👍，改詞隔天+改走版xab2-11未讚（合併載體）",
+   "voice_profile": "meta-voice-a",
+   "word": "明天/繞"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "露"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "小貓從紙箱裡露出頭來，好奇地看著我們。",
+   "verdict": "原字版xab2-13👍，改詞探出版xab2-12未讚",
+   "voice_profile": "meta-voice-a",
+   "word": "露出"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "a_better",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "爾",
+    "事"
+   ],
+   "exposed_type": "prosody",
+   "label": "watch_prosody",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 88,
+   "text": "希爾薇想了很久，最後還是決定先放下這件事。",
+   "verdict": "降速88版xab2-14👍，原速93版xab2-15未讚；降速處理verified",
+   "voice_profile": "meta-voice-a",
+   "word": "希爾薇/這件事"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "no_verdict",
+   "context": "xab_batch2",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [],
+   "exposed_type": "heteronym",
+   "label": "pending",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "我們約好星期天在廣場旁邊的市場碰面，日期就這樣定下來了。",
+   "verdict": "場/期族xab2-04未作答，pending保留",
+   "voice_profile": "meta-voice-a",
+   "word": "市場/廣場/日期/星期天"
   }
  ]
 }
