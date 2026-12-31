@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.5.0 (2026-12-31)
+
+- analyze 接異讀對照表（heteronym-table.csv 隨 skill 封裝，143 條）：
+  輸出 heteronym_hits（台/陸注音、差異類型、替換候選、輕聲方向），
+  pending 只標記不改寫（action=mark_only），不影響 verdict。
+- TN 層原型（skill tn.py＋tools/tn.py CLI）：數字串/日期/星期/金額/
+  百分比偵測，輸出台灣唸法候選（逐位＋整數雙候選、注音），
+  全標 needs_listening 不臆測裁決；analyze 輸出 tn_hits。
+- segment_audit 語速關卡：每段秒/字與 speed_anomaly flag
+  （偏離中位數 >40% 或超出絕對範圍），只標記不擋管線。
+- lexicon source 補 annotation_method/context_template，verified 鍵
+  定義為（引擎+版本+voice+標註方式+脈絡模板）；既有 verified 全屬
+  informal_audition 明標。輕聲雙向標記入異讀表（tw_full_cn_light 8 條、
+  tw_light_cn_full 1 條脖子，引擎讀法與辭典讀法區別註明）。
+- 文件漂移全清：VERIFICATION/REGRESSION/AGENTS/ARCHITECTURE/
+  LISTENING/MODULES 數字與清單更新至現況（lexicon 36 條、異讀表
+  143 條、比較已移出、adapter 已實作）。selftest 39 項。
+- 未做（列待辦）：MFA 安裝、g2pW 權重、ASR 回辨、Common Voice
+  下載、XAB 首跑、探針 v2 重測、降速盲聽。
+
 ## 0.4.1 (2026-12-31)
 
 - 試聽新 pattern 入庫（lexicon LX034–LX036，pending）：吹熄（吹為

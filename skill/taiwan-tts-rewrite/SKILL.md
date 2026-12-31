@@ -20,6 +20,9 @@ description: 台灣腔 TTS 台詞前處理：合成中文語音前查詞庫、�
    詞庫分雙軌：異讀軌（讀音對錯，優先、不因長文本放寬）與
    捲舌軌（程度微調，依感知顯著性分流）。
 2. 跑 `python3 analyze.py "台詞"` 看風險標記與 `salience_context`，
+   另看 `heteronym_hits`（異讀表 143 條命中，pending 只標記不改寫，
+   附台/陸注音與替換候選）與 `tn_hits`（數字/日期/金額/百分比
+   唸法候選，全標待試聽，不臆測），
    再跑 `python3 rewrite.py "台詞"`：程式只自動套用 lexicon 中
    `auto_apply` 的已驗證固定搭配，`needs_llm` 項目由你判斷，
    程式不代改。`check.py` 是快速版檢查，讀 lexicon 產生標記

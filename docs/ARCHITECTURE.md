@@ -90,8 +90,11 @@ def synthesize(text: str, *, backend: str, voice: str, speed: float,
 後端候選：`meta_tts` / `openai_tts` / `bluemagpie` / `luroufan`。
 每次合成的 backend/voice/speed 必須記錄——它們是校準單位，缺一不可重現。
 
-adapter 實作狀態（2026-12-30）：尚未實作，loop 以注入函式運作；
-以下為設計定版，程式組依此施工。adapter 必須宣告能力表
+adapter 實作狀態（2026-12-31 更新）：adapters.py 已實作雙後端
+profile＋能力表＋IR 降級（degrade_ir），loop 仍以注入函式接收
+合成（adapter 不綁特定後端 SDK），selftest 覆蓋 meta 降級替換、
+luroufan 異讀 no-op 不繼承、profile 能力表完整與注入合成回
+SynthResult。adapter 必須宣告能力表
 `input_capabilities`（由弱到強，見 GENERALIZATION.md）：純文字／
 文字＋語速音高參數／SSML 停頓標記／注音拼音音素標註／自然語言
 prompt／參考音訊。profile 必備欄位：`engine_id`、`voice_id`、
@@ -147,8 +150,8 @@ CalibrationProfile 以 `backend/voice/speed` 為 key，存目標區間、
   └─ 太平（台灣國語端）→ 還原被平替/過度避開的詞 → 回到 synth
 ```
 
-停止條件與安全閥（三級用途，P0-2；實作狀態：文件定版，
-loop.py 停止條件改寫由程式組實作中，交付判定不讀絕對分數）：
+停止條件與安全閥（三級用途，P0-2；實作狀態：loop.py 三級停止
+條件已實作，交付判定不讀絕對分數）：
 - audit 指標三級：離群擋（相對倍數離群才擋交付）、排序
   （delta/CoG 只排試聽與修正順序）、裁決（只有人工試聽，
   AuditReport 裁決欄位永遠 null）。量測須標 `measurement_type`
@@ -319,3 +322,18 @@ agent 工作流（寫進 SKILL.md，agent 不靠記憶）：
   流程：analyze 標風險段→改寫或降速→逐段 audit 複查→人工試聽裁決。
 - audit.py DP 加 beam 剪枝（狀態限期望位置 ±60 幀），長文本整段
   audit 由 >2 分鐘降至約 5 秒，逐段 audit 約 2.6 秒（538 字實測）。
+
+## 12. v0.5.0 新增（2026-12-31）
+
+- **analyze 異讀表命中**：analyze 除 lexicon 36 條（verified 22、
+  pending 14，異讀軌 5）外，另對異讀表 142 條候選
+  （docs/HETERONYM-TABLE.md／heteronym-table.csv）做命中標記；
+  候選全 pending，未經 XAB 試聽不自動套用、不升 verified。
+  比較經查證兩岸同讀，不在候選內。
+- **TN 層原型**：文字正規化（text normalization）層原型，
+  在 analyze/rewrite 前處理數字、日期、單位等唸法正規化，
+  產出仍走雙軌判定與試聽權威；原型階段不宣稱覆蓋完整。
+- **segment 語速關卡**：segment_audit 逐段管線加語速關卡——
+  逐段 speed 指定與單段重做（redo）之外，交付前檢查各段語速
+  落在校準範圍，超界段重合成或交人工；語速是校準單位的一部分，
+  換語速不繼承原門檻（原則 5）。

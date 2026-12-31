@@ -6,10 +6,67 @@
 做不到（交 LLM）：改用詞是否台灣慣用、語意是否保留、語境是否適合。
 用法: python3 analyze.py "台詞"  → JSON
 """
-import json, pathlib, sys
+import csv, json, pathlib, sys
 
 HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+from tn import detect_tn
 LEX = json.loads((HERE / "lexicon.json").read_text(encoding="utf-8"))
+
+def _load_heteronym_table():
+    """異讀表（docs/heteronym-table.csv）搜尋順序：同目錄 →
+    repo docs（../../docs）→ 安裝版同目錄。找不到回 ([], False)，
+    不 crash；pending 只標記不改寫、不影響 verdict。"""
+    candidates = [
+        HERE / "heteronym-table.csv",
+        HERE / ".." / ".." / "docs" / "heteronym-table.csv",
+        pathlib.Path.home() / "workspace" / "custom-skills"
+        / "taiwan-tts-rewrite" / "heteronym-table.csv",
+    ]
+    for path in candidates:
+        try:
+            if not path.is_file():
+                continue
+            with path.open(encoding="utf-8", newline="") as f:
+                rows = [r for r in csv.DictReader(f)
+                        if r.get("word") and r.get("status") != "same"
+                        and r.get("diff_type") != "無差異"]
+            return rows, True
+        except (OSError, csv.Error, UnicodeDecodeError):
+            continue
+    return [], False
+
+HETERONYMS, HETERONYM_TABLE_LOADED = _load_heteronym_table()
+
+def heteronym_hits(text):
+    """異讀表最長匹配命中（獨立佔位，不與詞庫 hits 互相遮蔽）。
+
+    每筆: word/span/position、台灣與大陸注音、差異類型、替換候選、
+    狀態；pending 只標記（action=mark_only、needs_listening），
+    不自動改寫、不參與 verdict 判定。
+    """
+    out, occupied = [], [False] * len(text)
+    for row in sorted(HETERONYMS, key=lambda r: -len(r["word"])):
+        w, i = row["word"], 0
+        while (j := text.find(w, i)) >= 0:
+            if not any(occupied[j:j+len(w)]):
+                for k in range(j, j+len(w)): occupied[k] = True
+                sub = row.get("homophone_substitute") or None
+                if sub in ("—", "-", ""): sub = None
+                out.append({
+                    "word": w, "span": [j, j+len(w)], "position": j,
+                    "reading_tw_zhuyin": row.get("reading_tw_zhuyin"),
+                    "reading_cn_zhuyin": row.get("reading_cn_zhuyin"),
+                    "diff_type": row.get("diff_type"),
+                    "homophone_substitute": sub,
+                    "status": row.get("status"),
+                    "action": "mark_only",
+                    "needs_listening": row.get("status") != "verified",
+                    "note": row.get("note"),
+                })
+            i = j + len(w)
+    out.sort(key=lambda h: h["span"][0])
+    return out
 # 捲舌聲母字表（ㄓㄔㄕㄖ）：系統化產生，非手寫（2026-12-31 使用者指示）。
 # 來源：Unicode Unihan Database（Unicode License 寬鬆授權，
 # https://www.unicode.org/terms_of_use.html）kMandarin 最常用讀音聲母為
@@ -184,6 +241,9 @@ def analyze(text):
     retro = [c for c in text if c in RETRO]
     clause_final = clause_final_retroflex(text)
     return {"text": text, "salience_context": salience_context(text), "hits": hits, "rejected_patterns": rejected,
+            "heteronym_hits": heteronym_hits(text),
+            "heteronym_table_loaded": HETERONYM_TABLE_LOADED,
+            "tn_hits": detect_tn(text),
             "clause_final_retroflex": clause_final,
             "risk_factors": risk_factors(text, clause_final),
             "retroflex_chars": retro,

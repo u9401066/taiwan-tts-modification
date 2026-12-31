@@ -15,6 +15,9 @@
 
 三級用途不變：段風險只是段間相對排序（ranking），
 不讀絕對門檻裁決；verdict 永遠 None，裁決只有人工試聽。
+語速關卡（v0.5.0）：每段輸出 duration_s / sec_per_char，
+偏離全段中位數 >40% 或超出絕對範圍 flag speed_anomaly
+（報告 speed_gate.anomaly_indices），只標記不擋管線。
 
 用法:
   python3 segment_audit.py audio.mp3 "台詞"     # 逐段 audit 報告 JSON
@@ -109,6 +112,56 @@ def _segment_metrics(seg, syllables, cog_median):
     }
 
 
+# 語速關卡（v0.5.0）：段時長/中文字數（秒/字）。偏離全段中位數 >40%
+# 或落在絕對範圍外 → speed_anomaly。絕對範圍取寬鬆值（正常 TTS 約
+# 0.15–0.35 秒/字），只擋明顯異常（截斷/拖長/合成失敗），不裁決品質。
+SPEED_DEVIATION_MAX = 0.40
+SPEED_SEC_PER_CHAR_RANGE = (0.05, 0.65)
+
+
+def _audio_duration_s(path):
+    """音檔總時長（秒）；讀不到回 None（不讓語速關卡擋管線）。"""
+    try:
+        return round(len(_audit.load(path)) / _audit.SR, 3)
+    except Exception:
+        return None
+
+
+def _apply_speed_gate(entries):
+    """就地為每段補 sec_per_char / speed_anomaly，回傳 speed_gate 摘要。
+
+    entries 需已有 duration_s 與 cjk_chars。相對偏離只在 ≥3 段時判定
+    （2 段中位數即平均，偏離恆對稱、無鑑別力）；絕對範圍恆判定。
+    """
+    for e in entries:
+        dur, cjk = e.get("duration_s"), e.get("cjk_chars") or 0
+        e["sec_per_char"] = round(dur / cjk, 3) if dur and cjk else None
+        e["speed_anomaly"] = False
+        e["speed_anomaly_reasons"] = []
+    vals = [e["sec_per_char"] for e in entries if e["sec_per_char"]]
+    median = float(np.median(vals)) if vals else None
+    lo, hi = SPEED_SEC_PER_CHAR_RANGE
+    for e in entries:
+        v = e["sec_per_char"]
+        if v is None:
+            continue
+        if v < lo or v > hi:
+            e["speed_anomaly"] = True
+            e["speed_anomaly_reasons"].append(
+                f"秒/字 {v} 超出絕對範圍 [{lo}, {hi}]")
+        if median and len(vals) >= 3 and abs(v - median) / median > SPEED_DEVIATION_MAX:
+            e["speed_anomaly"] = True
+            e["speed_anomaly_reasons"].append(
+                f"秒/字 {v} 偏離全段中位數 {round(median, 3)} 超過 40%")
+    return {
+        "median_sec_per_char": round(median, 3) if median else None,
+        "deviation_max": SPEED_DEVIATION_MAX,
+        "abs_range_sec_per_char": list(SPEED_SEC_PER_CHAR_RANGE),
+        "anomaly_indices": [e["index"] for e in entries
+                            if e["speed_anomaly"]],
+    }
+
+
 def _rank_segments(segments):
     """段間相對排序（ranking only）：flag 數、摩擦/字、CoG 相對低。
     分數是三個百分位（0–1）的加權和，只用來排試聽優先序。"""
@@ -165,11 +218,16 @@ def audit_segments(audio_path, text, max_chars=MAX_SEG_CHARS):
         entry = _segment_metrics(seg, syllables, cog_med)
         entry["audio_span_ms"] = [int(fs * _audit.FRAME_MS),
                                   int(fe * _audit.FRAME_MS)]
+        # 粗對齊下段時長由字數比例分配，秒/字近乎恆定；仍輸出供
+        # 邊界吸附異常偵測，語速判讀以 segment_synth 精確值為準
+        entry["duration_s"] = round((fe - fs) * _audit.FRAME_MS / 1000, 3)
         out.append(entry)
+    speed_gate = _apply_speed_gate(out)
     order = _rank_segments(out)
     return {
         "measurement_type": "per_segment",
         "segments": out,
+        "speed_gate": speed_gate,
         "risk_order": order,
         "verdict": None,
         "alignment": {
@@ -228,6 +286,7 @@ def segment_synth(text, synth_fn, out_path, speeds=None, redo=None,
         entry = _segment_metrics(seg, report["syllables"],
                                  report["overall_cog_hz"])
         entry.update({"speed": speed, "audio_path": str(path),
+                      "duration_s": _audio_duration_s(path),
                       "redone": False})
         entries.append(entry)
         paths.append(path)
@@ -242,15 +301,19 @@ def segment_synth(text, synth_fn, out_path, speeds=None, redo=None,
                                  report["syllables"],
                                  report["overall_cog_hz"])
         entry.update({"speed": new_speed, "audio_path": str(path),
+                      "duration_s": _audio_duration_s(path),
+                      "cjk_chars": _cjk_len(new_text),
                       "redone": True, "original_text": seg["text"]})
         entries[idx] = entry
         paths[idx] = path
+    speed_gate = _apply_speed_gate(entries)
     order = _rank_segments(entries)
     _concat(paths, out_path)
     return {
         "measurement_type": "per_segment_synth",
         "output_path": str(out_path),
         "segments": entries,
+        "speed_gate": speed_gate,
         "risk_order": order,
         "verdict": None,
         "elapsed_s": round(time.time() - t0, 2),

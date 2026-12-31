@@ -179,6 +179,53 @@ check("吹熄句捲舌字被抓",
       and not any(c in _cx["retroflex_chars"] for c in "熄蠟")
       and _cx["density_per_100"] > 0)
 
+# v0.5.0 異讀表：露出命中（pending 只標記）；csv 缺失時 skip 不 fail
+_het2 = analyze("他露出了笑容。")
+if _het2["heteronym_table_loaded"]:
+    check("異讀表露出命中pending只標記",
+          any(h["word"] == "露出" and h["status"] == "pending"
+              and h["reading_tw_zhuyin"] == "ㄌㄡˋ ㄔㄨ"
+              and h["action"] == "mark_only" and h["needs_listening"]
+              for h in _het2["heteronym_hits"]))
+else:
+    print("（skip 異讀表露出命中：heteronym-table.csv 未找到）")
+    check("異讀表露出命中（無表skip）",
+          _het2["heteronym_hits"] == []
+          and _het2["heteronym_table_loaded"] is False)
+
+# v0.5.0 TN：數字/日期/金額/百分比偵測，候選待試聽不臆測
+_tn = analyze("2026年12月31日星期四，價格NT$1,200，折扣50%，共二十九人。")
+_tn_types = {h["type"] for h in _tn["tn_hits"]}
+check("TN日期金額百分比中文數字偵測",
+      {"date", "weekday", "money", "percent", "chinese_number"} <= _tn_types
+      and all(h["needs_listening"] and h["zhuyin_candidates"]
+              for h in _tn["tn_hits"]))
+_num = analyze("編號2026")["tn_hits"]
+check("TN數字逐位與整數雙候選",
+      len(_num) == 1 and _num[0]["context_dependent"]
+      and {c["reading"] for c in _num[0]["candidates"]}
+      == {"二零二六", "兩千零二十六"})
+
+# v0.5.0 語速關卡 mock：中段拖長被 flag，其餘不誤報；audit 亦輸出秒/字
+def _mock_synth_speed(text, speed):
+    cjk = sum(1 for c in text if "\u4e00" <= c <= "\u9fff")
+    dur = cjk * (0.6 if "慢慢" in text else 0.2)
+    p = _os.path.join(_tmp, f"spd-{abs(hash(text)) % 10**8}.wav")
+    _sp.run(["ffmpeg", "-v", "quiet", "-y", "-f", "lavfi",
+             "-i", f"sine=frequency=440:duration={dur:.2f}", p], check=True)
+    return p
+_spd = segment_synth("今早我去市場買東西。慢慢慢慢慢慢走。風特別大火老是點不著。",
+                     _mock_synth_speed, _os.path.join(_tmp, "spd.mp3"),
+                     workdir=_tmp)
+check("語速關卡拖長段被flag",
+      _spd["speed_gate"]["anomaly_indices"] == [1]
+      and _spd["segments"][1]["speed_anomaly"]
+      and not _spd["segments"][0]["speed_anomaly"]
+      and all(s["sec_per_char"] for s in _spd["segments"]))
+check("逐段audit輸出秒/字",
+      all("sec_per_char" in s and "speed_anomaly" in s
+          for s in _rep["segments"]) and "speed_gate" in _rep)
+
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)
 sys.exit(0 if all(ok for _, ok in checks) else 1)

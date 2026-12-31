@@ -56,18 +56,23 @@ skill/taiwan-tts-rewrite/lexicon.json（rules.json 為證據敘事層），散�
 script/探針 v2 語料/XAB 協定；P2 逐音節能量 audit/adapter 雙後端
 +IR 降級/稽核日誌/迴歸集/小說挖掘/dict 退役標記；P3 引擎體檢
 探針計畫工具；v0.4.0 逐段管線（segment_audit）+局部語速+analyze
-風險因子（句尾捲舌/鼻韻尾/ㄖ聲母）+lexicon LX027–LX033。
-selftest 33 項。
+風險因子（句尾捲舌/鼻韻尾/ㄖ聲母）+lexicon LX027–LX033；
+真辭典異讀挖掘已實跑（異讀表 143 條，docs/HETERONYM-TABLE.md，
+比較兩岸同讀已移出候選）。lexicon 現 36 條（verified 22、
+pending 14，異讀軌 5）。selftest 34+ 項（以輸出為準）。
 
-1. 探針 v2 合成重測 + control 正常帶校準（排程合成）。
-2. XAB 首批試聽：雖然＋異讀種子（曝光序：明天/星期/研究/雖然/
-   垃圾，異讀新候選比較列首位），照 docs/LISTENING.md 寫回裁決；
-   LX028–LX033 pending 條目 A/B（風很大/到市場/繞/長桿子/這件事）。
+1. XAB 首跑：曝光序研究/垃圾/星期/異讀表前 20/場期族，照
+   docs/LISTENING.md 寫回裁決；雖然與 LX028–LX033 pending 條目
+   A/B（風很大/到市場/繞/長桿子/這件事）併入。
+2. 探針 v2 合成重測 + control 正常帶校準（排程合成）。
 3. MFA 安裝 spike（docs/AUDIT-ALIGNMENT.md，待維護者裁決同意）→
    audit 逐音節正解；r 音 F3。
-4. 真辭典異讀挖掘實跑（使用者本機下載教育部辭典後）+ 候選前 50 抽查。
-5. P3：風險預測模型、第二聽者、台語擴充（依累積量再定）。
-6. 文獻驗證實驗（2026-12-31 深度研究，見 docs/LITERATURE.md 第 5 節，
+4. g2pW／ASR 回辨初篩／Common Voice zh-TW 真人對照分布校準
+   （授權與接入方式確認後）。
+5. 句尾降速盲聽 A/B 與場期族（場/期聲調差整族）試聽，
+   裁決寫回 lexicon/cases/文件。
+6. P3：風險預測模型、第二聽者、台語擴充（依累積量再定）。
+7. 文獻驗證實驗（2026-12-31 深度研究，見 docs/LITERATURE.md 第 5 節，
    依價值排序）：(1) 顯著性排序 XAB（異讀錯 vs 強捲 vs 大陸輕聲
    vs 兒化，同句四版本標記差異字，裁決 H4）；(2) 句尾降速盲聽
    A/B（捲舌字句尾 × 降速 0/-10/-20% × 句尾助詞，裁決 H6 降速

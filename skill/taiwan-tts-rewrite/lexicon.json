@@ -12,6 +12,8 @@
    "replacement": "今早",
    "rule": "R01",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -33,6 +35,8 @@
    "replacement": "今晚",
    "rule": "R02",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -54,6 +58,8 @@
    "replacement": "不過",
    "rule": "R07",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "calibration_passage",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -75,6 +81,8 @@
    "replacement": "忙個不停",
    "rule": "R21",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "calibration_passage",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -94,6 +102,8 @@
    "replacement": "忙個不停",
    "rule": "R17",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "calibration_passage",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -115,6 +125,8 @@
    "replacement": "心裡很安穩",
    "rule": "R22",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "calibration_passage",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -134,6 +146,8 @@
    "replacement": "心裡很安穩",
    "rule": "R20",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "calibration_passage",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -163,6 +177,8 @@
    "replacement": "從早忙到晚",
    "rule": "R03",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "pilot_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -185,6 +201,8 @@
    "replacement": "用心",
    "rule": "R05",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "full_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -207,6 +225,8 @@
    "replacement": null,
    "rule": "R06",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "pilot_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -228,6 +248,8 @@
    "replacement": "安穩",
    "rule": "R22",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -249,6 +271,8 @@
    "replacement": "不過／但",
    "rule": "R08",
    "source": {
+    "annotation_method": "dictionary_lookup",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -267,6 +291,8 @@
    "reading_tw": "yan2 jiu4",
    "replacement": "言舊",
    "source": {
+    "annotation_method": "dictionary_lookup",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -286,6 +312,8 @@
    "reading_tw": "le4 se4",
    "replacement": "勒色",
    "source": {
+    "annotation_method": "dictionary_lookup",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -305,6 +333,8 @@
    "reading_tw": "xing1 qi2",
    "replacement": "星奇",
    "source": {
+    "annotation_method": "dictionary_lookup",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -327,6 +357,8 @@
    "replacement": null,
    "rule": "R18",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -348,6 +380,8 @@
    "replacement": null,
    "rule": "R18",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -369,6 +403,8 @@
    "replacement": null,
    "rule": "R18",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -390,6 +426,8 @@
    "replacement": null,
    "rule": "R21",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -410,6 +448,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "pilot_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -430,6 +470,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "pilot_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -450,6 +492,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "full_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -470,6 +514,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "full_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -490,6 +536,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "full_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -510,6 +558,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "full_probe_sentence",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -530,6 +580,8 @@
    "register": "daily",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-30",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -549,6 +601,8 @@
    "reading_tw": "dong1 xi1",
    "replacement": "東希",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -568,6 +622,8 @@
    "reading_source": "listening_verdict",
    "replacement": "風很大",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "novel_passage",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -586,6 +642,8 @@
    "reading_source": "listening_verdict",
    "replacement": "到市場",
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -604,6 +662,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "novel_passage",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -622,6 +682,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -640,6 +702,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "novel_passage",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -658,6 +722,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -676,6 +742,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -694,6 +762,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",
@@ -712,6 +782,8 @@
    "reading_source": "listening_verdict",
    "replacement": null,
    "source": {
+    "annotation_method": "informal_audition",
+    "context_template": "unspecified",
     "date": "2026-12-31",
     "engine": "meta_tts",
     "version": "unversioned-profile-2026-12-30",

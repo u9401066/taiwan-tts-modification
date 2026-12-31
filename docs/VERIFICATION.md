@@ -1,6 +1,6 @@
 # 完整性驗證：需求追溯與缺口
 
-驗證日期：2026-12-30。方法：逐項對照需求、實際執行、記錄證據與缺口。
+驗證日期：2026-12-30（v0.5.0 文件漂移清理 2026-12-31 更新數字與狀態）。方法：逐項對照需求、實際執行、記錄證據與缺口。
 「完整」指設計閉環且缺口明列，不指所有功能已實作。
 
 ## 需求追溯
@@ -9,31 +9,34 @@
 |---|---|---|---|
 | 一鍵安裝進 Muse／其他 agent | install.py、manifest、INSTALL.md | 暫存目錄實裝＋selftest；本體實裝 | ✓ 已驗證（分層承諾見 INSTALL.md） |
 | 裝完有顯著效果 | checker/analyze/rewrite | O 版通過、原稿被擋、固定搭配自動改 | ✓ 文字層已驗證；引擎專屬條目不跨引擎繼承（見泛化測試） |
-| 詞庫設計 | lexicon.json（26 條，唯一程式權威）、LEXICON.md | 雙軌欄位（track/source/reading_source）、充實 context_condition 結構化、最長匹配、被拒封鎖測試 | ✓ 設計完整，覆蓋待擴（異讀軌僅 3 條 pending） |
+| 詞庫設計 | lexicon.json（36 條：verified 22、pending 14，唯一程式權威）、LEXICON.md | 雙軌欄位（track/source/reading_source）、充實 context_condition 結構化、最長匹配、被拒封鎖測試 | ✓ 設計完整，覆蓋待擴（異讀軌 5 條：東西 verified，餘 4 條 pending；異讀表 143 條候選待 XAB，見 HETERONYM-TABLE.md） |
 | 詞庫裁決現況 | lexicon.json label/strategy | 多裁決寫回：開始／事情／學生／時間／中國／處理 acceptable_slight（keep）、老師 trigger（avoid、無自動改法）、充實 trigger_contextual、雖然 pending | ✓ 已同步；認真 acceptable_slight（keep） |
-| 自動迴圈 | loop.py 狀態機 | mock synth/audit 跑通三種停止原因 | ✓ 控制器完成；三級停止條件實作中（程式組），adapter 待接 |
+| 自動迴圈 | loop.py 狀態機 | mock synth/audit 跑通三種停止原因 | ✓ 控制器與三級停止條件完成；adapters.py 雙後端已實作（能力表＋IR 降級） |
 | 改善機制 | 裁決寫回 lexicon/cases/文件（check 改讀 lexicon） | A–O 版裁決＋pilot／全量探針裁決已結構化留存（cases.json） | ✓ 流程完成 |
 | 校正機制 | calibrate.py、profile 設計 | 樣本不足正確警告不可靠；多裁決標籤已累積但仍單聽者單聲線 | ✓ 機制完成，樣本待累積 |
 | 分析分工（程式≠語意） | ANALYSIS.md | needs_llm 項目程式不代改（selftest）；顯著性分流（長文本放寬 trigger_contextual、異讀不放寬） | ✓ 已驗證 |
 | 文獻基礎 | LITERATURE.md | 每條結論對照量測變項；假設 4 已否證、假設 1 部分驗證（見 LITERATURE §3） | ✓ 完成 |
 | 語境探針 | PROBE-DESIGN.md、probes/context-probe-v1.json（v1.1） | pilot 32 次＋全量 232 次合成 0 失敗（見下與 probe-full-2026-12-30.md） | ✓ v1 全量完成；v2 語料已備（probes/context-probe-v2.json），待合成重測 |
 | 跨引擎泛化 | GENERALIZATION.md | 三引擎 180 次合成 0 失敗：流程與概念泛化、數字與條目不泛化、verified 不跨引擎實證 | ✓ 已驗證（限制見該檔） |
-| 回歸測試 | selftest.py（現 12 項：一致性、顯著性、雙軌等） | 全過 | ✓ 運作中；將擴充跑迴歸集（REGRESSION.md）與 check 一致性 |
-| 試聽協定 | LISTENING.md（XAB 成對比較＋固定錨點＋標露餡字） | 協定文件完成 | 待下批試聽（雖然＋異讀種子）照協定執行 |
+| 回歸測試 | selftest.py（現 34+ 項：一致性、顯著性、雙軌、loop 三關、adapter、逐段管線等；項數以 selftest 輸出為準） | 全過 | ✓ 運作中；將擴充跑迴歸集（REGRESSION.md）與 check 一致性 |
+| 試聽協定 | LISTENING.md（XAB 成對比較＋固定錨點＋標露餡字） | 協定文件完成 | 待 XAB 首跑照協定執行（曝光序見 LISTENING.md：研究／垃圾／星期／異讀表前 20／場期族） |
 
 ## 已知缺口（不假裝完成）
 
-1. **audit 逐音節定位未實作**（未解，P2）：目前整段 CoG＋摩擦幀；
+1. **audit 逐音節定位為能量切分過渡版**（部分進展，P2）：audit.py
+   已有逐音節四指標（能量切分粗對齊），但非 MFA 音素級對齊；
    全量探針已證整段 delta 受控制句污染（早上／晚上／可是假陰性），
-   逐音節是正解。選型評估見 AUDIT-ALIGNMENT.md（能量切分過渡→
-   MFA 正解，安裝 spike 未做）；整段指標只能相對排序。
-2. **synth adapter 未實作**（未解，P2）：loop.py 以注入函式運作，
-   agent 自備合成；adapter 能力表（input_capabilities）與 IR 降級
-   已有設計（ARCHITECTURE §3.3、GENERALIZATION），雙後端驗證未做。
-   loop 三級停止條件由程式組實作中，文件已定版。
-3. **詞庫覆蓋小**（部分進展）：core 26 條、雙軌欄位已補；異讀軌
-   僅研究／垃圾／星期 3 條 pending，大規模差異萃取（教育部辭典
-   本機挖掘管線，BLUEPRINT §3.5）未跑。雖然仍 pending 待裁決。
+   逐音節正解仍待 MFA。選型評估見 AUDIT-ALIGNMENT.md（安裝 spike
+   未做）；整段指標只能相對排序。
+2. **synth adapter 已實作**（已解）：adapters.py 雙後端＋能力表
+   （input_capabilities）＋IR 降級（ARCHITECTURE §3.3、GENERALIZATION），
+   loop 三級停止條件已實作，selftest 覆蓋 adapter 降級與注入合成。
+   合成本身仍由 agent 注入（adapter 不綁特定後端 SDK）。
+3. **詞庫覆蓋小**（部分進展）：lexicon 36 條（verified 22、pending 14），
+   異讀軌 5 條（東西 verified；研究／垃圾／星期／脖子 pending）。
+   真辭典異讀挖掘已實跑：異讀表 143 條候選（HETERONYM-TABLE.md／
+   heteronym-table.csv，除東西外全 pending），待 XAB 試聽升版；
+   比較經查證兩岸同讀已移出候選。雖然仍 pending 待裁決。
 4. **校準樣本不足**（部分進展）：已有多詞裁決標籤（acceptable_slight
    七詞、trigger 老師、trigger_contextual 充實等），不再是單一樣本；
    但仍不足以定可靠門檻，calibrate.py 樣本不足警告維持，
@@ -47,8 +50,10 @@
 7. **探針 v2 未合成**（新增）：v2 語料已備（目標詞避邊界兩音節、
    每詞 3 控制詞、control 正常帶旗標、文體因子），假陰性是否
    消失待重測（CONVERGENCE 實驗一）；delta 退役與否以該結果判定。
-8. **稽核日誌與迴歸集未實作**（P2）：迴歸集設計見 REGRESSION.md，
-   selftest 將擴充跑迴歸集；append-only 稽核日誌未做，交付尚不可重播。
+8. **迴歸集部分自動化**（部分進展）：selftest 現 34+ 項（以輸出為準）
+   已覆蓋一致性、顯著性、雙軌、loop 三關、adapter、逐段管線；
+   REGRESSION.md 組一／組二全自動斷言與 append-only 稽核日誌
+   仍待補，交付尚不可完整重播。
 
 ## 探針可行性 pilot
 
