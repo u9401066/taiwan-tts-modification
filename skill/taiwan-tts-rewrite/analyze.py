@@ -186,7 +186,7 @@ def risk(entry, text, start):
     elif entry["strategy"] == "watch":
         score += 0.45; reasons.append("過度矯正型觸發（文獻：hypercorrection）")
     elif entry["strategy"] == "reading_substitute":
-        score += 0.35; reasons.append("兩岸讀音差異詞（待試聽驗證）")
+        score += 0.35; reasons.append("兩岸讀音差異詞（已試聽驗證）" if entry["status"]=="verified" else "兩岸讀音差異詞（待試聽驗證）")
     elif entry["status"] == "pending":
         score += 0.25; reasons.append("pending 條目，未驗證")
     if entry.get("final_class") == "apical":

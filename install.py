@@ -10,7 +10,7 @@
 安裝內容只有 skill 目錄（SKILL.md + 詞庫/規則 + 程式），不含音檔與個人資料。
 安裝後自動跑 selftest.py；失敗會明說，不假裝裝好。
 """
-import argparse, json, pathlib, shutil, subprocess, sys, time
+import argparse, importlib.util, json, pathlib, shutil, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC = ROOT / "skill" / "taiwan-tts-rewrite"
@@ -34,6 +34,11 @@ def main():
     files = sorted(p.relative_to(SRC) for p in SRC.rglob("*") if p.is_file()
                    and "__pycache__" not in p.parts)
     print(f"來源: {SRC}\n目標: {dest}\n檔案: {len(files)} 個")
+    # 依賴檢查（警告不擋安裝：文字層不需，audit/拼接需要）
+    if not shutil.which("ffmpeg"):
+        print("⚠ 缺 ffmpeg：audit 與逐段拼接不可用（文字層仍可用）")
+    if importlib.util.find_spec("numpy") is None:
+        print("⚠ 缺 numpy：audit.py 不可用（文字層仍可用）")
     for f in files: print(" ", f)
     if args.dry_run:
         print("dry-run：未寫入任何檔案"); return 0

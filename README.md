@@ -2,9 +2,9 @@
 
 **台灣腔 TTS 修改**是一個給 AI agent 使用的插件，讓主流 TTS（Meta、OpenAI 等）說出自然的台灣腔華語，而不是字正腔圓的北京腔，也不是刻意的台灣國語。
 
-Taiwan Mandarin retroflex weakening is a gradient near-merger: the contrast shrinks but does not disappear. Our listening tests and measurements so far suggest that the mainland accent in mainstream TTS concentrates in a small set of trigger words and stress patterns, rather than uniform retroflexion across every syllable. This project turns that pattern into structured rules, a pre-synthesis checker, an audio audit prototype, and—next—a context-probe and self-improvement loop that other agents and TTS backends can reuse.
+Taiwan Mandarin retroflex weakening is a gradient near-merger: the contrast shrinks but does not disappear. Our listening tests and measurements so far suggest that the mainland accent in mainstream TTS concentrates in a small set of trigger words and stress patterns, rather than uniform retroflexion across every syllable. This project turns that pattern into structured rules, a pre-synthesis checker, an audio audit prototype, plus a context-probe corpus, per-segment synthesis pipeline, and XAB listening loop that other agents and TTS backends can reuse.
 
-> Status: early research prototype (2026-12-30). The rewrite rules and checker are usable now. Per-character audit, backend adapters, and the autonomous loop are specified but not finished. Human listening remains the final authority; no threshold in this repo is a universal constant.
+> Status: v0.5.2 (2026-12-31). Rewrite/check/analyze (heteronym table + TN layer), per-segment synthesis pipeline, backend adapters with IR degradation, loop controller, and XAB listening write-back are implemented and selftested. Per-syllable forced alignment (MFA), g2pW/ASR screening, and Common Voice calibration are not yet integrated. Human listening remains the final authority; no threshold in this repo is a universal constant.
 
 ## 目前定案的 pattern（O 版）
 
@@ -16,14 +16,14 @@ Taiwan Mandarin retroflex weakening is a gradient near-merger: the contrast shri
 
 > 今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很安穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。
 
-同一段原稿的捲舌字密度約 31.6/100 字，O 版約 6.7/100 字。密度只是輔助指標：觸發字與重音位置比總量更重要。
+同一段原稿的捲舌字密度約 31.6/100 字，O 版約 6.7/100 字（舊手寫字表數字；2026-12-31 起改 Unihan 注音字表 2,047 字，密度整體上修，舊數字不可與新表直接比較）。密度只是輔助指標：觸發字與重音位置比總量更重要。
 
 ## 模組
 
 - **rewrite 改寫**（可用）：`skill/taiwan-tts-rewrite/` 內的 `rules.json`、`dict.json`、`cases.json` 與合成前檢查器 `check.py`。
-- **synth 合成**（介面規劃中）：可換後端的 adapter（Meta TTS / OpenAI TTS / BlueMagpie / luroufan），統一「台詞進、音檔出」；其他模組不綁合成器。
-- **audit 捲舌審查**（原型 v0）：`audit.py` 以摩擦音頻譜重心（CoG）量整段偏捲程度；下一步是逐字對齊後逐音節評分。門檻必須按 backend、聲線與語速分別校準。
-- **loop 自主改進**（規劃中）：改寫 → 合成 → 審查 → 超標自動改寫重合成，落入台灣自然梯度才交付。
+- **synth 合成**（adapter 已實作）：可換後端 profile 與 IR 降級（標註＞真詞＞同音限異讀＞prompt＞保留）；合成由 agent 用自己環境的 TTS 注入，本 repo 不綁合成器、不內建聲線，範例模板見 docs/INSTALL.md。
+- **audit 捲舌審查**：`audit.py` 逐音節能量切分＋`segment_audit.py` 逐段 audit/合成/拼接，CoG 只排序、離群擋交付、裁決人工；MFA 強制對齊未安裝。門檻必須按 backend、聲線與語速分別校準。
+- **loop 自主改進**（已實作）：改寫 → 合成 → 審查 → 修正重合成，停止條件為已知清零＋離群通過＋顯著性未觸發，不讀絕對分數。
 - **learn 學習**（流程已定）：每次人工試聽裁決寫回規則與回歸案例；被拒規則保留不刪，避免重犯。
 
 ## 一鍵安裝（給 agent）

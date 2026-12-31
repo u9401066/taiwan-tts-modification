@@ -71,6 +71,10 @@ from check import check_report
 check("check O版通過", check_report(O)["ok"])
 check("check 認真事情不誤標",
       check_report("他工作很認真，事情處理得很好。")["ok"])
+check("check 異讀verified被標pending只警示",
+      not check_report("星期三垃圾車來了。")["ok"]
+      and check_report("他露出一個鼻子。")["ok"]
+      and bool(check_report("他露出一個鼻子。")["heteronym_warnings"]))
 check("check 老師與被拒被標",
       not check_report("老師今天教我們畫畫。")["ok"]
       and not check_report("我資道這四情")["ok"])

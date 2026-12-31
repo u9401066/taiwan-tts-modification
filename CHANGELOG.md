@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.2 (2026-12-31)
+
+- 冷啟動驗收卡點修正：SKILL/INSTALL 加合成介面範例模板
+  （voice placeholder，agent 用自己環境的 TTS，不寫真聲線代號）；
+  段速梯度寫死基準 93/過渡 91/高風險 90/極高 88、相鄰差 ≤3。
+- check.py 納入異讀表警示：verified 異讀未替換算問題、
+  pending 只警示不擋；垃圾車依垃圾 LX014 對齊 verified（勒色車）。
+- install.py 依賴檢查：缺 ffmpeg/numpy 警告不擋安裝。
+- README Status/模組狀態同步 v0.5.2、密度註明舊表不可比；
+  補齊 LICENSE（Apache-2.0 全文）。
+- analyze reasons 依 status 區分已驗證/待試聽措辭。
+
 ## 0.5.1 (2026-12-31)
 
 - XAB 首批試聽裁決寫回（2026-12-31，👍＝台灣腔，盲聽解盲）：

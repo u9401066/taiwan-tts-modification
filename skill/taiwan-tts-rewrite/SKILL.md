@@ -25,8 +25,9 @@ description: 台灣腔 TTS 台詞前處理：合成中文語音前查詞庫、�
    唸法候選，全標待試聽，不臆測），
    再跑 `python3 rewrite.py "台詞"`：程式只自動套用 lexicon 中
    `auto_apply` 的已驗證固定搭配，`needs_llm` 項目由你判斷，
-   程式不代改。`check.py` 是快速版檢查，讀 lexicon 產生標記
-   （與 analyze 同一權威，不另維護清單）。密度只是參考，
+   程式不代改。`check.py` 是快速版檢查，讀 lexicon 產生標記並納入異讀表
+   警示（verified 異讀未替換算問題、pending 只警示不擋；
+   與 analyze 同一權威，不另維護清單）。密度只是參考，
    觸發字與重音比密度更重要，密度低不保證沒觸發。
 3. 改寫順序（O 版定案，具體條目查 lexicon 的 strategy/label）：
    - **避開改用詞優先**（strategy=avoid）：改用台灣慣用講法，
@@ -57,11 +58,24 @@ description: 台灣腔 TTS 台詞前處理：合成中文語音前查詞庫、�
    切段（子句級、標點處切、上限約 40 字）→逐段改寫／調速→
    逐段 audit→拼接。局部語速靠逐段指定 speed（純文字引擎無
    SSML 局部參數）：改寫避開優先、降速第二、可疊加；句尾捲舌
-   與高風險段（analyze 的 clause_final_retroflex / nasal_final /
-   r_initial）降速 82–88，其餘基準速，速度差 ≤10。拼接縫經
+   與高風險段依下表段速梯度（2026-12-31 小說驗收定案，
+   基準速寫死，不可自行用 100 當基準再降到 82）：
+   基準 93／過渡 91／高風險 90／極高風險 88（句尾舌尖韻、
+   專名重捲、吹熄類），相鄰段速度差 ≤3、全段最大差 ≤5；
+   單句句尾捲尾消除可用 82–88（與前後段差仍須 ≤10）。
+   拼接縫經
    試聽確認不明顯；flag 段只重做該段，不整段重錄。對舊整段
    音檔的逐段 audit 只是粗對齊排優先序，不能定位裁決。
-6. 合成與降級：依目標引擎 adapter 的 `input_capabilities`
+6. 合成介面（agent 用自己環境的 TTS，本 skill 不綁合成器、
+   不內建聲線）：把改寫後台詞與段速交給你環境已有的 TTS 工具，
+   voice 用你環境的校準聲線代號（placeholder `<your-voice>`，
+   勿把私人聲線代號寫進公開文件）。範例模板（依你的工具調整
+   參數名，語意是：台詞、語言 zh、段速、輸出檔）：
+   `<your-tts-cli> speak --voice <your-voice> --language zh --speed 93 --output seg01.mp3 --text-stdin`
+   逐段合成時每段各呼叫一次、speed 依第 5 步梯度表，之後
+   用 ffmpeg concat 拼接（segment_audit.py 的 segment_synth
+   接受注入的 synth 函式，簽名見該檔 docstring）。
+   合成與降級：依目標引擎 adapter 的 `input_capabilities`
    決定 IR（目標讀音）降級路徑：注音／SSML 標註 ＞ 真詞避開 ＞
    同音替換（限異讀）＞ prompt 輔助 ＞ 保留；找不到等價手段
    明標無法轉化。純文字引擎走改用詞／同音替換／標點斷句。

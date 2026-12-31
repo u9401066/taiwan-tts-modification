@@ -21,7 +21,7 @@ import sys
 
 HERE = pathlib.Path(__file__).parent
 LEX = json.loads((HERE / "lexicon.json").read_text(encoding="utf-8"))
-from analyze import RETRO  # 捲舌字表單一權威（analyze.py，Unihan 系統化產生），不另維護
+from analyze import RETRO, heteronym_hits  # 捲舌字表單一權威（analyze.py，Unihan 系統化產生），不另維護
 
 # FLAGGED: word -> 建議改法（None = 已知觸發但無自動改法，交 LLM/人工，如老師）
 FLAGGED = {e["word"]: e.get("replacement") for e in LEX["entries"]
@@ -68,6 +68,19 @@ def check_report(text):
                             "needs_human": FLAGGED[w] is None})
     pending = [{"word": w, "suggestion": PENDING[w]}
                for w in _hits(text, PENDING)]
+    # 異讀表警示：verified 且有替換、且詞庫未裁決 keep → 問題；
+    # pending 只警示不擋。與 lexicon 對齊（垃圾車依垃圾 verified）。
+    heteronym_warnings = []
+    for h in heteronym_hits(text):
+        entry = _ENTRIES.get(h["word"])
+        if entry and entry["strategy"] == "keep" and entry["status"] == "verified":
+            continue
+        if h["status"] == "verified" and h["homophone_substitute"]:
+            flagged.append({"word": h["word"], "suggestion": h["homophone_substitute"],
+                            "needs_human": False, "heteronym": True})
+        elif h["status"] != "verified":
+            heteronym_warnings.append(h)
+    seen=set(); flagged=[f for f in flagged if not (f["word"] in seen or seen.add(f["word"]))]
     rejected = [w for w in REJECTED if w in text]
     retro = [c for c in text if c in RETRO]
     density = len(retro) / max(len(text), 1) * 100
@@ -79,8 +92,13 @@ def check_report(text):
             issues.append(f"已知觸發無自動改法: 「{f['word']}」依語境改用詞，交 LLM/人工")
     for w in rejected:
         issues.append(f"禁用替換: 「{w}」已試聽被拒，不要用")
+    _issued={f["word"] for f in flagged if f["suggestion"]}
+    for f in flagged:
+        if f.get("heteronym") and f["word"] not in _issued:
+            issues.append(f"異讀替換: 「{f['word']}」→「{f['suggestion']}」（verified）")
     return {"text": text, "issues": issues, "flagged": flagged,
-            "pending": pending, "rejected": rejected,
+            "pending": pending, "heteronym_warnings": heteronym_warnings,
+            "rejected": rejected,
             "salience_relaxed": relaxed, "retroflex_chars": retro,
             "density_per_100": round(density, 1),
             "ok": not issues}
@@ -102,6 +120,8 @@ if __name__ == "__main__":
     for p in report["pending"]:
         sug = f"→「{p['suggestion']}」" if p["suggestion"] else ""
         print(f"○ pending（未驗證，試聽後才定案）: 「{p['word']}」{sug}")
+    for h in report.get("heteronym_warnings", []):
+        print(f"○ 異讀 pending 警示: 「{h['word']}」台{h['reading_tw_zhuyin']}／陸{h['reading_cn_zhuyin']}（只標記不改）")
     for w in report["salience_relaxed"]:
         print(f"○ 長文本顯著性放寬保留: 「{w}」")
     print("✓ 無已知問題" if report["ok"]

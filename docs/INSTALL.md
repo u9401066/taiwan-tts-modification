@@ -47,6 +47,17 @@ agent 應自行完成以下步驟，不把指令丟回給使用者：
 - 安裝後自動引擎體檢探針尚在規劃（BLUEPRINT P3）；目前矩陣
   由 agent 依 GENERALIZATION.md 手動執行，不宣稱已自動化。
 
+## 合成介面（裝完怎麼合成）
+
+本 skill 不綁合成器、不內建聲線。agent 用自己環境已有的 TTS
+工具合成，voice 用自己環境的校準聲線（placeholder
+`<your-voice>`）。範例模板：
+`<your-tts-cli> speak --voice <your-voice> --language zh --speed 93 --output seg01.mp3 --text-stdin`
+段速梯度：基準 93／過渡 91／高風險 90／極高風險 88，
+相鄰段差 ≤3（見 SKILL.md 第 5 步）。audit 需要 `ffmpeg`
+與 `numpy`，install.py 會檢查並警告缺項（缺了文字層仍可用，
+audit/拼接不可用）。
+
 ## 手動安裝（人類）
 
 ```bash
