@@ -58,12 +58,12 @@ script/探針 v2 語料/XAB 協定；P2 逐音節能量 audit/adapter 雙後端
 探針計畫工具；v0.4.0 逐段管線（segment_audit）+局部語速+analyze
 風險因子（句尾捲舌/鼻韻尾/ㄖ聲母）+lexicon LX027–LX033；
 真辭典異讀挖掘已實跑（異讀表 143 條，docs/HETERONYM-TABLE.md，
-比較兩岸同讀已移出候選）。lexicon 現 36 條（verified 22、
-pending 14，異讀軌 5）。selftest 34+ 項（以輸出為準）。
+比較兩岸同讀已移出候選）。lexicon 現 36 條（verified 32、
+pending 4，異讀軌 5）。selftest 34+ 項（以輸出為準）。
 
-1. XAB 首跑：曝光序研究/垃圾/星期/異讀表前 20/場期族，照
-   docs/LISTENING.md 寫回裁決；雖然與 LX028–LX033 pending 條目
-   A/B（風很大/到市場/繞/長桿子/這件事）併入。
+1. XAB 首批已跑並寫回（2026-12-31，見 CHANGELOG 0.5.1）；
+   下批：異讀表前 20、場/期族（首批未作答）、繞/希爾薇/這件事/
+   明天 pending 條目。
 2. 探針 v2 合成重測 + control 正常帶校準（排程合成）。
 3. MFA 安裝 spike（docs/AUDIT-ALIGNMENT.md，待維護者裁決同意）→
    audit 逐音節正解；r 音 F3。

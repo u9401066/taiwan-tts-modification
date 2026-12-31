@@ -1,5 +1,8 @@
 {
+ "audio_included": false,
+ "audio_note": "合成音檔不進 repo（條款出處未明）；僅保留台詞與人工裁決。未附 text 的早期版本台詞見 rules.json 對應證據。",
  "base_text": "十二月三十日，晚上。我知道，今天真的很充實。早上吃完早餐，我就開始處理事情。雖然有點累，可是心裡很踏實。這是我第一次寫日記，我想把這份認真，慢慢留下來。",
+ "calibration": "O版定案；同一 Meta TTS 聲線、單一聽者",
  "cases": [
   {
    "verdict": "捲舌太重",
@@ -43,172 +46,325 @@
    "version": "I"
   },
   {
-   "version": "J",
+   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，我就忙起來了。有點累，不過心裡很穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。",
    "verdict": "忙起來了就開始捲，也不會用心裡很穩",
-   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，我就忙起來了。有點累，不過心裡很穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。"
+   "version": "J"
   },
   {
-   "version": "K",
+   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就一路忙下去。有點累，不過心裡很踏實，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。",
    "verdict": "只有下去有捲舌待改，其他都可以",
-   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就一路忙下去。有點累，不過心裡很踏實，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。"
+   "version": "K"
   },
   {
-   "version": "L全平替",
+   "text": "今天，今晚。我資道，今天從早忙到晚。今早疵完早餐，就一路忙下去。有點累，不過心裡很踏辭，我很喜歡自樣的一天。我第一次寫字記，我想把自份用心，慢慢留下來。",
    "verdict": "介於K和L之間，只換幾個",
-   "text": "今天，今晚。我資道，今天從早忙到晚。今早疵完早餐，就一路忙下去。有點累，不過心裡很踏辭，我很喜歡自樣的一天。我第一次寫字記，我想把自份用心，慢慢留下來。"
+   "version": "L全平替"
   },
   {
-   "version": "M只換功能詞",
+   "text": "今天，今晚。我資道，今天從早忙到晚。今早吃完早餐，就一路忙下去。有點累，不過心裡很踏實，我很喜歡自樣的一天。我第一次寫日記，我想把自份用心，慢慢留下來。",
    "verdict": "換太多，K只差下去",
-   "text": "今天，今晚。我資道，今天從早忙到晚。今早吃完早餐，就一路忙下去。有點累，不過心裡很踏實，我很喜歡自樣的一天。我第一次寫日記，我想把自份用心，慢慢留下來。"
+   "version": "M只換功能詞"
   },
   {
-   "version": "N只改下去",
+   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很踏實，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。",
    "verdict": "踏實會捲舌（K版同字可接受，TTS不穩定）",
-   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很踏實，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。"
+   "version": "N只改下去"
   },
   {
-   "version": "O踏實改安穩",
+   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很安穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。",
    "verdict": "定案，以後照這個pattern",
-   "text": "今天，今晚。我知道，今天從早忙到晚。今早吃完早餐，就忙個不停。有點累，不過心裡很安穩，我很喜歡這樣的一天。我第一次寫日記，我想把這份用心，慢慢留下來。"
-  }
- ],
- "purpose": "試聽回歸案例：每次改規則後，用同一段重跑 checker，確認被拒 pattern 不再出現",
- "audio_included": false,
- "audio_note": "合成音檔不進 repo（條款出處未明）；僅保留台詞與人工裁決。未附 text 的早期版本台詞見 rules.json 對應證據。",
- "calibration": "O版定案；同一 Meta TTS 聲線、單一聽者",
- "probe_verdicts": [
-  {
-   "word": "充實",
-   "text": "今天過得很充實，我學到很多東西。",
-   "cog_hz_median": 4111,
-   "verdict": "嚴格聽確實帶捲舌；但大量文本播放時不易注意到。充實多半拉長音，語境短音時更不明顯（2026-12-30 pilot 試聽裁決）",
-   "label": "trigger_contextual",
-   "date": "2026-12-30",
-   "carrier_note": "句尾「東西」的西為稍長音非短音，載體句尾拉長效應，配對控制須匹配"
-  },
-  {
-   "word": "開始",
-   "text": "我們明天一早開始，先把材料準備好。",
-   "cog_hz_median": 4268,
-   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "事情",
-   "text": "這件事情先放著，我們明天再慢慢談。",
-   "cog_hz_median": 4407,
-   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "學生",
-   "text": "那個學生每天都很早到學校念書。",
-   "cog_hz_median": 4424,
-   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "老師",
-   "text": "老師今天教我們畫畫，大家都很開心。",
-   "delta_cog_hz": -1007,
-   "verdict": "師有非常明顯捲舌音",
-   "label": "trigger",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "時間",
-   "text": "我明天有時間，可以陪你去買東西。",
-   "delta_cog_hz": -1440,
-   "verdict": "句尾東西的西長音不夠、像短音（載體句尾拉長不足，時間本身未裁決）",
-   "label": "pending_carrier",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "認真",
-   "text": "他工作很認真，每次都提前做完。",
-   "delta_cog_hz": -1373,
-   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "中國",
-   "text": "他下個月要去中國出差，先把票買好。",
-   "delta_cog_hz": -775,
-   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "處理",
-   "text": "這份文件我先處理，你等我一下就好。",
-   "delta_cog_hz": -687,
-   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "時間",
-   "text": "我明天有時間，可以陪你去買東西。",
-   "delta_cog_hz": -1440,
-   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
-   "label": "acceptable_slight",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "明天",
-   "text": "我明天有時間，可以陪你去買東西。",
-   "verdict": "明的明稍微帶一點中國口音（非捲舌聲母，屬韻律／元音層），待專門探針（2026-12-30 全量探針試聽觀察）",
-   "label": "watch_prosody",
-   "date": "2026-12-30"
-  },
-  {
-   "word": "東西",
-   "text": "我明天有時間，可以陪你去買東西。",
-   "verdict": "句尾東西的西長音不夠、像短音（輕聲弱化／邊界效應，韻律層與捲舌分開評）（2026-12-30 全量探針試聽觀察）",
-   "label": "watch_prosody",
-   "date": "2026-12-30"
+   "version": "O踏實改安穩"
   }
  ],
  "generalization_cases": [
   {
    "case": "O版效益逐引擎縮減至反向",
+   "date": "2026-12-30",
    "finding": "基準聲線整段CoG差+855Hz（排序成立）、同合成器第二聲線+122Hz、台灣訓練引擎-964Hz（反向）；改寫與audit門檻不跨引擎套用",
    "implication": "verified不跨引擎繼承；新引擎先跑矩陣建profile",
-   "date": "2026-12-30",
    "source": "docs/GENERALIZATION.md（三引擎180次合成）"
   },
   {
    "case": "異讀替換在台灣訓練引擎為no-op",
+   "date": "2026-12-30",
    "finding": "研究／垃圾／星期原字與同音替換音檔byte-identical，引擎已正規化台灣讀音",
    "implication": "異讀軌啟用與否依profile的native_taiwan_reading；替換正確性仍須試聽／ASR驗證",
-   "date": "2026-12-30",
    "source": "docs/GENERALIZATION.md"
   },
   {
    "case": "逐次不穩定為隨機合成器專屬",
+   "date": "2026-12-30",
    "finding": "隨機引擎CoG範圍中位數330/252Hz，deterministic引擎為0",
    "implication": "多次取中位數只對隨機引擎需要；探針重複次數依deterministic分流",
-   "date": "2026-12-30",
    "source": "docs/GENERALIZATION.md"
   },
   {
    "case": "句尾韻律逐引擎不同",
+   "date": "2026-12-30",
    "finding": "句尾每字時長基準兩聲線+33%/+42%、台灣訓練引擎+3%",
    "implication": "輕聲／邊界指標per-engine以真人對照校準，不共用門檻",
-   "date": "2026-12-30",
    "source": "docs/GENERALIZATION.md"
   },
   {
    "case": "控制句污染跨引擎重現",
+   "date": "2026-12-30",
    "finding": "第二聲線知道delta+1509Hz來自控制詞異常低；踏實／老師方向正確但幅度約基準1/9，台灣訓練引擎不觸發",
    "implication": "探針v2多控制詞＋control正常帶旗標；觸發清單不外推",
-   "date": "2026-12-30",
    "source": "docs/GENERALIZATION.md"
+  }
+ ],
+ "probe_verdicts": [
+  {
+   "carrier_note": "句尾「東西」的西為稍長音非短音，載體句尾拉長效應，配對控制須匹配",
+   "cog_hz_median": 4111,
+   "date": "2026-12-30",
+   "label": "trigger_contextual",
+   "text": "今天過得很充實，我學到很多東西。",
+   "verdict": "嚴格聽確實帶捲舌；但大量文本播放時不易注意到。充實多半拉長音，語境短音時更不明顯（2026-12-30 pilot 試聽裁決）",
+   "word": "充實"
+  },
+  {
+   "cog_hz_median": 4268,
+   "date": "2026-12-30",
+   "label": "acceptable_slight",
+   "text": "我們明天一早開始，先把材料準備好。",
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "word": "開始"
+  },
+  {
+   "cog_hz_median": 4407,
+   "date": "2026-12-30",
+   "label": "acceptable_slight",
+   "text": "這件事情先放著，我們明天再慢慢談。",
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "word": "事情"
+  },
+  {
+   "cog_hz_median": 4424,
+   "date": "2026-12-30",
+   "label": "acceptable_slight",
+   "text": "那個學生每天都很早到學校念書。",
+   "verdict": "帶一點點腔調，但台灣人普遍可以接受（2026-12-30 pilot 試聽裁決）",
+   "word": "學生"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -1007,
+   "label": "trigger",
+   "text": "老師今天教我們畫畫，大家都很開心。",
+   "verdict": "師有非常明顯捲舌音",
+   "word": "老師"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -1440,
+   "label": "pending_carrier",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "句尾東西的西長音不夠、像短音（載體句尾拉長不足，時間本身未裁決）",
+   "word": "時間"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -1373,
+   "label": "acceptable_slight",
+   "text": "他工作很認真，每次都提前做完。",
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "word": "認真"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -775,
+   "label": "acceptable_slight",
+   "text": "他下個月要去中國出差，先把票買好。",
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "word": "中國"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -687,
+   "label": "acceptable_slight",
+   "text": "這份文件我先處理，你等我一下就好。",
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "word": "處理"
+  },
+  {
+   "date": "2026-12-30",
+   "delta_cog_hz": -1440,
+   "label": "acceptable_slight",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "目前可接受（2026-12-30 全量探針試聽裁決）",
+   "word": "時間"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "watch_prosody",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "明的明稍微帶一點中國口音（非捲舌聲母，屬韻律／元音層），待專門探針（2026-12-30 全量探針試聽觀察）",
+   "word": "明天"
+  },
+  {
+   "date": "2026-12-30",
+   "label": "watch_prosody",
+   "text": "我明天有時間，可以陪你去買東西。",
+   "verdict": "句尾東西的西長音不夠、像短音（輕聲弱化／邊界效應，韻律層與捲舌分開評）（2026-12-30 全量探針試聽觀察）",
+   "word": "東西"
+  }
+ ],
+ "purpose": "試聽回歸案例：每次改規則後，用同一段重跑 checker，確認被拒 pattern 不再出現",
+ "xab_verdicts": [
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "both_acceptable",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [],
+   "exposed_type": "retroflex",
+   "label": "acceptable_slight",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "雖然有點累，他還是把工作做完。/ 有點累，但他還是把工作做完。",
+   "verdict": "兩版皆👍台灣腔（xab-02改寫、xab-03原字），保留原字",
+   "voice_profile": "meta-voice-a",
+   "word": "雖然"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "風",
+    "去",
+    "長",
+    "桿"
+   ],
+   "exposed_type": "retroflex",
+   "label": "trigger",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "今天風特別大，我先去市場買菜，回來再把長桿子靠在門邊。",
+   "verdict": "改寫版xab-05（風很大/到市場/長竹竿）👍，原版xab-04未讚；合併載體",
+   "voice_profile": "meta-voice-a",
+   "word": "風特別大/去市場/長桿子"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "a_better",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "垃",
+    "圾"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "我先把垃圾拿去丟，再回來洗手。",
+   "verdict": "替換勒色版xab-06👍台灣腔，原字版xab-07未讚",
+   "voice_profile": "meta-voice-a",
+   "word": "垃圾"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [],
+   "exposed_type": "heteronym",
+   "label": "acceptable_slight",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "我們先研究一下，明天再回覆你。",
+   "verdict": "原字版xab-10👍台灣腔，替換言舊版xab-09未讚，言舊rejected",
+   "voice_profile": "meta-voice-a",
+   "word": "研究"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "b_better",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "吹",
+    "外",
+    "子"
+   ],
+   "exposed_type": "boundary",
+   "label": "trigger_contextual",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "他走到城外，把燈吹熄，摸了摸脖子才回屋裡。",
+   "verdict": "原版93速xab-12👍台灣腔，處理版88速+頸子xab-11未讚；與小說語境證據並存定語境觸發",
+   "voice_profile": "meta-voice-a",
+   "word": "吹熄/城外/脖子"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "a_better",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [
+    "期"
+   ],
+   "exposed_type": "heteronym",
+   "label": "heteronym",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "我們星期三見面，先把時間留下來。",
+   "verdict": "替換星奇版xab-13👍台灣腔，原字版xab-14未讚",
+   "voice_profile": "meta-voice-a",
+   "word": "星期"
+  },
+  {
+   "anchors": [
+    "O版",
+    "原稿"
+   ],
+   "comparison": "no_verdict",
+   "context": "xab_batch1",
+   "date": "2026-12-31",
+   "engine": "meta_tts",
+   "exposed_chars": [],
+   "exposed_type": "heteronym",
+   "label": "pending",
+   "listener": "primary",
+   "protocol": "xab",
+   "speed": 93,
+   "text": "市場旁邊有一個廣場。請把日期寫好，我們星期天見面。",
+   "verdict": "場/期族xab-15未作答，pending保留",
+   "voice_profile": "meta-voice-a",
+   "word": "市場/廣場/日期/星期天"
   }
  ]
 }

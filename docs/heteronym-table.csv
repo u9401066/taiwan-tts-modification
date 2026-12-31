@@ -1,7 +1,7 @@
 word,reading_tw_zhuyin,reading_cn_zhuyin,reading_cn_pinyin,diff_type,light_tone_direction,homophone_substitute,novel_freq,status,note
-研究,ㄧㄢˊ ㄐㄧㄡˋ,ㄧㄢˊ ㄐㄧㄡ,yan2 jiu1,聲調,,言舊,17,pending,lexicon LX013；替換待 XAB 定案
-垃圾,ㄌㄜˋ ㄙㄜˋ,ㄌㄚ ㄐㄧ,la1 ji1,聲母+韻母+聲調,,勒色,12,pending,lexicon LX014；替換待 XAB 定案
-星期,ㄒㄧㄥ ㄑㄧˊ,ㄒㄧㄥ ㄑㄧ,xing1 qi1,聲調,,星奇,202,pending,lexicon LX015；期 TW 二聲 CN 一聲
+研究,ㄧㄢˊ ㄐㄧㄡˋ,ㄧㄢˊ ㄐㄧㄡ,yan2 jiu1,聲調,,言舊,17,verified,lexicon LX013；2026-12-31 XAB首批原字版👍、言舊替換未讚標rejected，保留原字
+垃圾,ㄌㄜˋ ㄙㄜˋ,ㄌㄚ ㄐㄧ,la1 ji1,聲母+韻母+聲調,,勒色,12,verified,lexicon LX014；替換待 XAB 定案；2026-12-31 XAB首批替換版👍升verified
+星期,ㄒㄧㄥ ㄑㄧˊ,ㄒㄧㄥ ㄑㄧ,xing1 qi1,聲調,,星奇,202,verified,lexicon LX015；期 TW 二聲 CN 一聲；2026-12-31 XAB首批替換版👍升verified
 東西,ㄉㄨㄥ ㄒㄧ,ㄉㄨㄥ ˙ㄒㄧ,dong1 xi5,輕聲,tw_full_cn_light,東希,1955,verified,lexicon LX027；TW 本調非輕聲，2026-12-31 試聽定案
 比較,ㄅㄧˇ ㄐㄧㄠˋ,ㄅㄧˇ ㄐㄧㄠˋ,bi3 jiao4,無差異,,—,989,same,查證兩岸同讀，移出異讀候選（原種子假設不成立）
 那裡,ㄋㄚˇ ㄌㄧˇ,ㄋㄚˋ ˙ㄌㄧ,na4 li5,聲調+輕聲,tw_full_cn_light,—,1769,pending,無乾淨同音替換，改用詞避開或標註
@@ -141,4 +141,4 @@ word,reading_tw_zhuyin,reading_cn_zhuyin,reading_cn_pinyin,diff_type,light_tone_
 消息,ㄒㄧㄠ ㄒㄧˊ,ㄒㄧㄠ ˙ㄒㄧ,xiao1 xi5,輕聲,tw_full_cn_light,—,99,pending,輕聲差異類：TW 本調、CN 輕聲傾向，待試聽確認引擎讀法
 認識,ㄖㄣˋ ㄕˋ,ㄖㄣˋ ˙ㄕ,ren4 shi5,輕聲,tw_full_cn_light,—,193,pending,輕聲差異類（辭典多音含同讀，挖掘保守排除；人工補列待試聽）
 薄荷,ㄅㄛˋ ㄏㄜˊ,ㄅㄛˋ ˙ㄏㄜ,bo4 he5,輕聲,tw_full_cn_light,—,19,pending,輕聲差異類（辭典多音含同讀，挖掘保守排除；人工補列待試聽）
-脖子,ㄅㄛˊ ˙ㄗ,ㄅㄛˊ ˙ㄗ,bo2 zi5,輕聲（引擎讀法）,tw_light_cn_full,—,,pending,lexicon LX036；辭典兩岸同讀輕聲 ㄅㄛˊ ˙ㄗ（bo2 zi5），非辭典異讀；差異在引擎實際讀法把子唸本調 ㄗˋ，台灣唸輕聲 ˙ㄗ，子尾輕聲類待 A/B 試聽；詞頻未計
+脖子,ㄅㄛˊ ˙ㄗ,ㄅㄛˊ ˙ㄗ,bo2 zi5,輕聲（引擎讀法）,tw_light_cn_full,—,,pending,lexicon LX036；辭典兩岸同讀輕聲 ㄅㄛˊ ˙ㄗ（bo2 zi5），非辭典異讀；差異在引擎實際讀法把子唸本調 ㄗˋ，台灣唸輕聲 ˙ㄗ，子尾輕聲類待 A/B 試聽；詞頻未計；2026-12-31 XAB原版👍、頸子+降速處理束未讚，trigger_contextual/watch

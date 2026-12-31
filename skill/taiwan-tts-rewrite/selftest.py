@@ -98,12 +98,12 @@ check("loop 老師類交人工不合成",
                _audit_tier())["stop_reason"] == "needs_human"
       and _calls["n"] == 0)
 
-# P2 adapter 雙後端降級：meta 異讀同音替換，luroufan no-op 不繼承 verified
+# P2 adapter 雙後端降級：meta 異讀同音替換（垃圾/星期 verified；研究 XAB 原字勝出保留），luroufan no-op
 from adapters import degrade_text, get_profile, MetaTTSAdapter
 _src = "我早上研究垃圾，星期三再處理。"
 _meta = degrade_text(_src, "meta_tts")
 _luro = degrade_text(_src, "luroufan")
-check("adapter meta 降級替換", "言舊" in _meta["sent_text"] and "勒色" in _meta["sent_text"])
+check("adapter meta 降級替換", "研究" in _meta["sent_text"] and "勒色" in _meta["sent_text"] and "星奇" in _meta["sent_text"])
 check("adapter luroufan 異讀no-op不繼承",
       "研究" in _luro["sent_text"] and "早上" in _luro["sent_text"])
 check("adapter profile 能力表完整",
@@ -225,6 +225,14 @@ check("語速關卡拖長段被flag",
 check("逐段audit輸出秒/字",
       all("sec_per_char" in s and "speed_anomaly" in s
           for s in _rep["segments"]) and "speed_gate" in _rep)
+
+# XAB 首批裁決一致性（2026-12-31）：替換勝出 verified、原字勝出 keep、被拒保留
+check("XAB首批裁決寫回",
+      _lex["垃圾"]["status"] == "verified" and _lex["星期"]["status"] == "verified"
+      and _lex["研究"]["strategy"] == "keep" and _lex["雖然"]["strategy"] == "keep"
+      and "言舊" in json.loads((_here/"lexicon.json").read_text())["rejected_patterns"]
+      and len(_cases.get("xab_verdicts", [])) == 7
+      and all(v.get("protocol") == "xab" and v.get("listener") for v in _cases["xab_verdicts"]))
 
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)

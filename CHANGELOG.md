@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.1 (2026-12-31)
+
+- XAB 首批試聽裁決寫回（2026-12-31，👍＝台灣腔，盲聽解盲）：
+  垃圾→勒色、星期→星奇替換升 verified（auto_apply 仍 false）；
+  研究原字勝出保留、言舊替換標 rejected；雖然兩版皆可
+  acceptable_slight keep；風很大/到市場/長竹竿改法升 verified
+  （合併載體 caveat）；吹熄/城外/脖子原版勝出、頸子+降速88
+  處理束 rejected，與小說語境證據並存定 trigger_contextual/watch；
+  場/期族未作答 pending。lexicon verified 22→32、pending 14→4。
+  cases.json 新增 xab_verdicts（Verdict schema：listener/protocol/
+  exposed_chars/anchors/comparison）。
+  selftest 40 項全過（repo 與安裝版）。
+
 ## 0.5.0 (2026-12-31)
 
 - analyze 接異讀對照表（heteronym-table.csv 隨 skill 封裝，143 條）：
