@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## 0.4.0 (2026-12-31)
+
+- 逐段管線（segment_audit.py）：切段→逐段合成（局部語速）→逐段
+  audit→拼接，flag 段只重做該段；拼接縫經試聽確認不明顯，定為
+  正式路線（docs/ARCHITECTURE.md 第 12 節、SKILL.md 流程更新）。
+  手段順序：改寫避開優先、降速第二（句尾捲舌段 82–88）、可疊加。
+- analyze 風險因子：句尾捲舌 clause_final_retroflex（舌尖韻加權）、
+  ㄢ/ㄤ 鼻韻尾 nasal_final、ㄖ 聲母 r_initial；修捲舌字元表誤含
+  「如果/然後」整詞 bug。audit.py DP beam 剪枝（長文本 >2 分鐘→約 5 秒）。
+- 試聽新 pattern 入庫（lexicon LX027–LX033）：東西時長比（東太短
+  亦感知輕聲化，東希 verified）、去市場連讀重音（改到市場）、
+  風摩擦重音感知捲舌（風特別大→風很大）、ㄖ 音類易重捲（繞/爾）、
+  ㄢ 韻放大捲感（長桿子）、句尾事加捲尾音且降速可消除（這件事）。
+  除東西外皆 pending，待 A/B 試聽裁決。selftest 33 項全過。
+
 - Blueprint P1/P2 construction (2026-12-30): check.py reads lexicon
   (認真/事情 drift fixed); loop three-tier stop condition + append-only
   audit log; per-syllable energy audit (MFA feasibility in

@@ -55,11 +55,14 @@ skill/taiwan-tts-rewrite/lexicon.json（rules.json 為證據敘事層），散�
 已完成：P1 文件同步/check 改讀 lexicon/loop 三級停止/異讀挖掘
 script/探針 v2 語料/XAB 協定；P2 逐音節能量 audit/adapter 雙後端
 +IR 降級/稽核日誌/迴歸集/小說挖掘/dict 退役標記；P3 引擎體檢
-探針計畫工具。selftest 28 項。
+探針計畫工具；v0.4.0 逐段管線（segment_audit）+局部語速+analyze
+風險因子（句尾捲舌/鼻韻尾/ㄖ聲母）+lexicon LX027–LX033。
+selftest 33 項。
 
 1. 探針 v2 合成重測 + control 正常帶校準（排程合成）。
 2. XAB 首批試聽：雖然＋異讀種子（曝光序：明天/星期/研究/雖然/
-   垃圾，異讀新候選比較列首位），照 docs/LISTENING.md 寫回裁決。
+   垃圾，異讀新候選比較列首位），照 docs/LISTENING.md 寫回裁決；
+   LX028–LX033 pending 條目 A/B（風很大/到市場/繞/長桿子/這件事）。
 3. MFA 安裝 spike（docs/AUDIT-ALIGNMENT.md，待維護者裁決同意）→
    audit 逐音節正解；r 音 F3。
 4. 真辭典異讀挖掘實跑（使用者本機下載教育部辭典後）+ 候選前 50 抽查。

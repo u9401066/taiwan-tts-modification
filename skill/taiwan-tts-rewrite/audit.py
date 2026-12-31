@@ -147,6 +147,11 @@ def _dp_bounds(rms, start, end, n):
                     nxt[i], par[i] = c, prev
         if not nxt:
             return None
+        # beam 剪枝：只保留期望位置 ±60 幀內的狀態，避免長文本全段
+        # fallback 時狀態數隨音節數線性膨脹（O(n^2)）；逐段 audit 的
+        # 段長 ≤40 字本來就不受影響，此為整段呼叫的效能保護。
+        center = start + expected * (k + 1)
+        nxt = {i: c for i, c in nxt.items() if abs(i - center) <= 60} or nxt
         parents.append(par)
         cur = nxt
     bounds, i = [end], end

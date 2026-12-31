@@ -132,6 +132,46 @@ _dict = json.loads((_here/"dict.json").read_text())
 check("dict 標 superseded", "superseded" in json.dumps(_dict.get("_meta", {}),
       ensure_ascii=False))
 
+# 逐段 audit/synth：切段、報告結構、局部語速與單段重做（mock 合成）
+from segment_audit import split_segments, audit_segments, segment_synth
+_segs = split_segments("往三燈港的路，要從長明城外面繞過去。\n\n第三天傍晚，你們走到城外的茶亭。" + "風特別大，火老是點不著。" * 8)
+check("逐段切段上限與span",
+      all(s["cjk_chars"] <= 40 for s in _segs)
+      and all(s["span"][1] > s["span"][0] for s in _segs)
+      and _segs[0]["index"] == 0)
+import subprocess as _sp, tempfile as _tf, os as _os
+_tmp = _tf.mkdtemp()
+def _mock_synth(text, speed):
+    p = _os.path.join(_tmp, f"seg-{abs(hash((text, speed))) % 10**8}.wav")
+    _sp.run(["ffmpeg", "-v", "quiet", "-y", "-f", "lavfi",
+             "-i", "sine=frequency=440:duration=0.6", p], check=True)
+    return p
+_out = _os.path.join(_tmp, "joined.mp3")
+_res = segment_synth("今早我去市場買東希。風特別大，火老是點不著。",
+                     _mock_synth, _out, speeds={1: 85},
+                     redo={1: {"text": "風很大，火老是點不著。", "speed": 90}},
+                     workdir=_tmp)
+check("逐段synth局部語速與單段重做",
+      _os.path.exists(_out) and _res["verdict"] is None
+      and _res["segments"][1]["redone"]
+      and _res["segments"][1]["speed"] == 90
+      and "risk_order" in _res)
+_rep = audit_segments(_out, "今早我去市場買東希。風很大，火老是點不著。")
+check("逐段audit報告結構",
+      _rep["verdict"] is None and len(_rep["segments"]) >= 1
+      and all("risk_rank" in s and "flags" in s for s in _rep["segments"]))
+
+# 2026-12-31 pattern：句尾捲舌（事）被抓且舌尖韻加權；句中事不誤報
+_cf = analyze("晚上我開始言舊這件事，星奇三要跟學生討論。")
+check("句尾事被抓舌尖韻加權",
+      any(c["char"] == "事" and c["apical"] and c["risk"] > 0.7
+          for c in _cf["clause_final_retroflex"])
+      and _cf["risk_factors"]["apical_clause_final"] >= 1
+      and _cf["risk_factors"]["nasal_final"] >= 1)  # 晚?上/星? 上為ㄤ韻
+_med = analyze("這件事我明天再處理，好嗎？")
+check("句中事不誤報句尾",
+      not any(c["char"] == "事" for c in _med["clause_final_retroflex"]))
+
 for name, ok in checks:
     print(("✓" if ok else "✗"), name)
 sys.exit(0 if all(ok for _, ok in checks) else 1)

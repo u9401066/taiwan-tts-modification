@@ -50,20 +50,28 @@ description: 台灣腔 TTS 台詞前處理：合成中文語音前查詞庫、�
    同音字；三者不全吻合就改用詞避開，不要硬替。同音替換限
    異讀軌、受密度上限約束、須整句試聽（讀音＋韻律雙驗），
    未經試聽只能標 pending。
-5. 合成與降級：依目標引擎 adapter 的 `input_capabilities`
+5. 逐段合成為正式路線（`segment_audit.py`，2026-12-31 試聽定案）：
+   切段（子句級、標點處切、上限約 40 字）→逐段改寫／調速→
+   逐段 audit→拼接。局部語速靠逐段指定 speed（純文字引擎無
+   SSML 局部參數）：改寫避開優先、降速第二、可疊加；句尾捲舌
+   與高風險段（analyze 的 clause_final_retroflex / nasal_final /
+   r_initial）降速 82–88，其餘基準速，速度差 ≤10。拼接縫經
+   試聽確認不明顯；flag 段只重做該段，不整段重錄。對舊整段
+   音檔的逐段 audit 只是粗對齊排優先序，不能定位裁決。
+6. 合成與降級：依目標引擎 adapter 的 `input_capabilities`
    決定 IR（目標讀音）降級路徑：注音／SSML 標註 ＞ 真詞避開 ＞
    同音替換（限異讀）＞ prompt 輔助 ＞ 保留；找不到等價手段
    明標無法轉化。純文字引擎走改用詞／同音替換／標點斷句。
    verified 不跨引擎繼承：換引擎先跑泛化矩陣建 profile，
    引擎專屬條目降級 pending 待重驗（見 repo docs/INSTALL.md、
    docs/GENERALIZATION.md）。
-6. 合成後跑 `audit.py`，依 `loop.py` 迴圈修正（上限 3 次）。
+7. 合成後跑 `audit.py`（逐段版見第 5 步），依 `loop.py` 迴圈修正（上限 3 次）。
    audit 指標三級用途：離群擋交付、排序（delta/CoG 只排順序）、
    裁決永遠人工試聽——交付判定是「已知問題清零＋離群通過＋
    顯著性未觸發」，不讀絕對分數。無已知改法或離群不過，
    停下來問人類，不默默交付。門檻以 `calibrate.py` 按
    backend/voice/speed 校正，樣本不足時降級問人。
-7. 試聽裁決採 XAB 協定（repo docs/LISTENING.md）：成對比較＋
+8. 試聽裁決採 XAB 協定（repo docs/LISTENING.md）：成對比較＋
    固定錨點＋標出露餡字，不用絕對量尺跨批次比。人工每次回饋
    當回合寫回三處：`lexicon.json`（label/strategy/status 附
    證據）、`cases.json`（新案例）、相關文件；check 讀 lexicon
@@ -82,6 +90,10 @@ description: 台灣腔 TTS 台詞前處理：合成中文語音前查詞庫、�
   取中位數，deterministic 引擎不需重複。
 - 書面正式複合詞硬平舌化像刻意台灣國語；這類詞依 lexicon
   裁決分流（避開／保留／語境分流），不平替。
+- 句尾捲舌字（尤其舌尖韻）會被邊界拉長加捲尾音；讓捲舌字不落
+  句尾，或該段降速消除（實測 82 有效）。
+- ㄢ/ㄤ 鼻韻尾放大捲感、ㄖ 聲母字易重捲（引擎專屬，與真人
+  合流規律方向可相反）；analyze 以風險因子標記，試聽裁決。
 
 ## 邊界
 
